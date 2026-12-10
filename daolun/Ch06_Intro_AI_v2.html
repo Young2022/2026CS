@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --color-bg: #faf9fc !important;
+  --color-text: #131920 !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: #0000001f !important;
+  --color-leftnav-bg: #fff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #fff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: #0000001f !important;
+  --color-border-light: #0000000f !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #f3f3f7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #00000080 !important;
+  --color-shadow: #00000014 !important;
+  --color-hover: #0000000d !important;
+  --color-tooltip-bg: #000000d9 !important;
+  --color-tooltip-text: #fff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: #4200db66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0000000d !important;
+  --shadow-md: 0 4px 12px #00000014 !important;
+  --shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #f3f3f7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #f3f3f7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338ca !important;
+  --qs-data-cat-02: #d97706 !important;
+  --qs-data-cat-03: #0891b2 !important;
+  --qs-data-cat-04: #8b5cf6 !important;
+  --qs-data-cat-05: #15803d !important;
+  --qs-data-cat-06: #0c4a6e !important;
+  --qs-data-cat-07: #d946ef !important;
+  --qs-data-cat-08: #65a30d !important;
+  --qs-data-cat-09: #1d4ed8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #c2410c !important;
+  --qs-data-cat-12: #115e59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人工智能概述：从应用到机器学习基础（补充版 · 含强化练习与题库）</title>
+<style>
+:root{--ink:#17243b;--muted:#59677d;--blue:#2457c5;--cyan:#12a6b5;--pale:#edf4ff;--paper:#fff;--line:#dce4ef;--gold:#f0ad35;--green:#16865b;--red:#c84d52}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f6fb;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;line-height:1.78}
+header{background:linear-gradient(125deg,#10244c,#2457c5 65%,#16a6b2);color:white;padding:54px max(6vw,24px) 48px;position:relative;overflow:hidden}
+header:after{content:"AI";position:absolute;right:8%;top:-52px;font-size:250px;font-weight:900;color:#ffffff12;letter-spacing:-20px}
+header .eyebrow{letter-spacing:3px;font-size:13px;color:#b9d7ff}h1{font-size:clamp(32px,5vw,54px);line-height:1.2;margin:14px 0}header p{max-width:850px;color:#e4edff;font-size:17px}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.meta span{border:1px solid #ffffff55;border-radius:20px;padding:5px 13px;font-size:13px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;max-width:1450px;margin:auto;padding:28px 24px}
+nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:white;border:1px solid var(--line);border-radius:15px;padding:18px}
+nav strong{display:block;margin:0 0 12px;font-size:15px}nav a{display:block;text-decoration:none;color:#53627a;font-size:13px;padding:6px 9px;border-radius:7px}nav a:hover{background:var(--pale);color:var(--blue)}
+main{min-width:0}.section{background:white;border:1px solid var(--line);border-radius:17px;padding:clamp(22px,3vw,38px);margin-bottom:23px;box-shadow:0 5px 20px #1b376008;scroll-margin-top:18px}
+h2{font-size:27px;margin:0 0 8px;color:#16366f}h3{font-size:20px;margin:26px 0 10px;color:#1d477f}h4{font-size:16px;margin:17px 0 6px}
+.lead{color:var(--muted);margin:0 0 20px}.tag{display:inline-block;background:#e9f1ff;color:#2457c5;border-radius:6px;padding:2px 9px;font-size:12px;font-weight:700;margin-right:6px}
+.callout{border-left:4px solid var(--blue);background:#f1f6ff;padding:14px 17px;border-radius:0 10px 10px 0;margin:16px 0}
+.warn{border-left-color:var(--gold);background:#fff8e9}.good{border-left-color:var(--green);background:#eef9f3}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}.card h4{margin-top:0;color:#244b87}.muted{color:var(--muted)}.small{font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}th{background:#edf3fc;color:#1b3e78}
+.formula{background:#f6f8fc;border:1px solid var(--line);border-radius:10px;padding:13px 17px;font-family:Cambria,Georgia,serif;font-size:19px;text-align:center;margin:14px 0;overflow:auto}
+.figure{border:1px solid var(--line);border-radius:13px;padding:14px;margin:17px 0;background:linear-gradient(180deg,#fbfdff,#f5f8fc)}.figure svg{display:block;width:100%;height:auto;max-height:420px}.figure figcaption{text-align:center;color:var(--muted);font-size:13px;margin-top:8px}
+.pillrow{display:flex;flex-wrap:wrap;gap:8px}.pill{padding:6px 11px;border-radius:20px;background:#eef3fb;color:#35537f;font-size:13px}
+.step{display:flex;gap:12px;margin:12px 0;align-items:flex-start}.num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--blue);color:white;text-align:center;line-height:28px;font-weight:700}
+button{border:0;border-radius:8px;padding:9px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}button.secondary{background:#eaf0fa;color:#21477f}button:hover{filter:brightness(.94)}
+.quiz{border:1px solid var(--line);border-radius:12px;padding:16px;margin:13px 0;background:#fcfdff}.quiz p{font-weight:700;margin:0 0 10px}.quiz label{display:block;padding:5px 0;cursor:pointer}.feedback{font-size:13px;margin-top:8px;font-weight:700;min-height:22px}
+input[type=range]{width:100%;accent-color:var(--blue)}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.timeline{position:relative;padding-left:28px;margin:20px 0}.timeline:before{content:"";position:absolute;left:8px;top:0;bottom:0;width:3px;background:linear-gradient(#2457c5,#12a6b5)}
+.titem{position:relative;margin-bottom:22px;padding:12px 16px;background:#f8fbff;border:1px solid var(--line);border-radius:10px}
+.titem:before{content:"";position:absolute;left:-24px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--blue);border:3px solid white;box-shadow:0 0 0 2px var(--blue)}
+.titem .year{font-weight:700;color:var(--blue);font-size:14px}
+footer{text-align:center;padding:30px;color:#6b7890;font-size:13px}
+svg text{font-family:"Microsoft YaHei",Arial,sans-serif}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}.pulse{animation:pulse 1.8s infinite}
+@media(max-width:900px){.layout{grid-template-columns:1fr}nav{position:relative;top:0;max-height:none;display:grid;grid-template-columns:repeat(2,1fr)}nav strong{grid-column:1/-1}.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.layout{padding:12px}.grid2,.grid3{grid-template-columns:1fr}.section{padding:20px}nav{grid-template-columns:1fr 1fr}table{font-size:12px}th,td{padding:6px}}
+@media print{body{background:white}.layout{display:block}nav,button,.controls{display:none}.section{break-inside:avoid;box-shadow:none;margin-bottom:12px}header{background:#183c7a!important;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">COMPUTER FUNDAMENTALS · INTRODUCTION TO AI · EXPANDED EDITION</div>
+ <h1>人工智能概述<br><span style="font-size:.58em;font-weight:500">从生活应用到机器学习基础 </span></h1>
+ <p>理解人工智能是什么、能做什么、如何从数据中学习，以及怎样判断一个 AI 模型是否可靠。AI 历史起源、损失函数详解、ANI/AGI 概念、AI 幻觉说明，以及练习题。</p>
+ <div class="meta"><span>零基础</span><span>概念 · 案例 · 图解 · 强化练习</span></div>
+</header>
+<div class="layout">
+<nav>
+<strong>课程导航</strong>
+<a href="#goals">学习目标与路线</a>
+<a href="#history">00 AI 的历史起源</a>
+<a href="#definition">01 人工智能是什么</a>
+<a href="#applications">02 AI 能做什么</a>
+<a href="#capability">03 AI 能力边界</a>
+<a href="#methods">04 AI 的实现路径</a>
+<a href="#ml">05 机器学习基础</a>
+<a href="#regression">06 回归分析</a>
+<a href="#loss">07 损失函数与梯度下降（详解）</a>
+<a href="#logistic">08 逻辑回归与分类</a>
+<a href="#fit">09 欠拟合与过拟合</a>
+<a href="#metrics">10 分类模型评价</a>
+<a href="#mlp">11 神经网络与 MLP</a>
+<a href="#modern">12 深度学习与生成式 AI</a>
+<a href="#responsible">13 局限、风险与责任</a>
+<a href="#activities">课堂活动与综合练习</a>
+<a href="#sources">参考资源</a>
+</nav>
+<main>
+<section class="section" id="goals">
+<h2>学习目标与课程路线</h2>
+<p class="lead">内容主线：先认识 AI 的历史与定义，再理解机器如何从数据中学习，最后认识模型如何评价和改进。</p>
+<div class="grid3">
+<div class="card"><h4>概念理解</h4><p>说清 AI、ML、DL 的区别，理解感知、推理、学习和决策；掌握 AI 诞生的关键节点。</p></div>
+<div class="card"><h4>方法理解</h4><p>区分监督学习、无监督学习和强化学习，认识回归与分类；能手工计算损失函数。</p></div>
+<div class="card"><h4>基本判断</h4><p>能读懂简单模型图表，理解损失、过拟合和评价指标，并进行简单数值练习。</p></div>
+</div>
+</section>
+
+<!-- ==================== 新增：AI 历史起源 ==================== -->
+<section class="section" id="history">
+<h2>00 人工智能的历史起源</h2>
+<p class="lead">人工智能并非一夜之间出现。它的思想可追溯到哲学与数学，正式作为学科诞生于 1956 年的达特茅斯会议。理解历史有助于认识今天的技术为什么以现在的方式发展。</p>
+
+<h3>0.1 思想与早期基础（1940s 之前）</h3>
+<p>人类对“能思考的机器”的想象源远流长：从神话中的自动人偶，到 17–18 世纪的机械装置，再到 20 世纪初的控制论与计算理论。真正为现代 AI 奠基的关键工作出现在 20 世纪中叶。</p>
+<ul>
+<li><b>1936：</b>艾伦·图灵（Alan Turing）提出图灵机，奠定可计算性理论。</li>
+<li><b>1943：</b>沃伦·麦卡洛克（Warren McCulloch）与沃尔特·皮茨（Walter Pitts）发表《神经活动中内在思想的逻辑演算》，提出人工神经元的数学模型，成为神经网络的源头之一。</li>
+</ul>
+
+<h3>0.2 图灵测试与“机器能思考吗？”（1950）</h3>
+<p>1950 年，图灵在《心智》（Mind）杂志发表论文《计算机器与智能》（Computing Machinery and Intelligence），提出著名的“模仿游戏”（后来称为图灵测试）：如果人类裁判通过文字对话无法可靠区分机器与人，则可以认为机器表现出智能。</p>
+<div class="callout good"><b>意义：</b>图灵将“机器能否思考”这一哲学问题转化为可操作的行为测试，为后来的 AI 研究提供了明确的讨论框架。</div>
+
+<h3>0.3 达特茅斯会议：AI 学科的正式诞生（1956）</h3>
+<p>1955 年 8 月，约翰·麦卡锡（John McCarthy，当时任达特茅斯学院数学教授）与马文·明斯基（Marvin Minsky）、纳撒尼尔·罗切斯特（Nathaniel Rochester）、克劳德·香农（Claude Shannon）共同提交提案，首次使用“Artificial Intelligence”（人工智能）这一术语，并申请资助举办夏季研究项目。</p>
+<p>1956 年夏，达特茅斯夏季人工智能研究项目（Dartmouth Summer Research Project on Artificial Intelligence）在美国新罕布什尔州达特茅斯学院举行，历时约 6–8 周。这次会议被公认为人工智能作为独立学科正式诞生的标志。</p>
+<div class="grid2">
+<div class="card"><h4>主要组织者</h4><p>约翰·麦卡锡、马文·明斯基、纳撒尼尔·罗切斯特、克劳德·香农</p></div>
+<div class="card"><h4>同期重要成果</h4><p>艾伦·纽厄尔（Allen Newell）、赫伯特·西蒙（Herbert Simon）与克利夫·肖（Cliff Shaw）展示的“逻辑理论家”（Logic Theorist）常被视为第一个真正的 AI 程序，可证明数理逻辑定理。</p></div>
+</div>
+
+<div class="figure">
+<svg viewBox="0 0 780 280" role="img" aria-label="AI历史关键节点时间线">
+<defs>
+<marker id="arrH" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#4772bd"></path></marker>
+</defs>
+<!-- timeline base -->
+<line x1="40" y1="140" x2="740" y2="140" stroke="#4772bd" stroke-width="4"></line>
+<!-- nodes -->
+<g>
+<circle cx="90" cy="140" r="10" fill="#2457c5"></circle><text x="90" y="175" text-anchor="middle" fill="#214a8b" font-size="13" font-weight="bold">1943</text>
+<text x="90" y="195" text-anchor="middle" fill="#52647d" font-size="12">McCulloch-Pitts</text>
+<text x="90" y="212" text-anchor="middle" fill="#52647d" font-size="12">人工神经元</text>
+</g>
+<g>
+<circle cx="220" cy="140" r="10" fill="#2457c5"></circle><text x="220" y="175" text-anchor="middle" fill="#214a8b" font-size="13" font-weight="bold">1950</text>
+<text x="220" y="195" text-anchor="middle" fill="#52647d" font-size="12">图灵测试</text>
+<text x="220" y="212" text-anchor="middle" fill="#52647d" font-size="12">《计算机器与智能》</text>
+</g>
+<g>
+<circle cx="360" cy="140" r="12" fill="#e09a32"></circle><text x="360" y="175" text-anchor="middle" fill="#93610d" font-size="13" font-weight="bold">1956</text>
+<text x="360" y="195" text-anchor="middle" fill="#52647d" font-size="12">达特茅斯会议</text>
+<text x="360" y="212" text-anchor="middle" fill="#52647d" font-size="12">AI 学科正式诞生</text>
+</g>
+<g>
+<circle cx="500" cy="140" r="10" fill="#16865b"></circle><text x="500" y="175" text-anchor="middle" fill="#126744" font-size="13" font-weight="bold">1958</text>
+<text x="500" y="195" text-anchor="middle" fill="#52647d" font-size="12">感知机</text>
+<text x="500" y="212" text-anchor="middle" fill="#52647d" font-size="12">Rosenblatt</text>
+</g>
+<g>
+<circle cx="630" cy="140" r="10" fill="#16865b"></circle><text x="630" y="175" text-anchor="middle" fill="#126744" font-size="13" font-weight="bold">1980s–90s</text>
+<text x="630" y="195" text-anchor="middle" fill="#52647d" font-size="12">专家系统</text>
+<text x="630" y="212" text-anchor="middle" fill="#52647d" font-size="12">机器学习兴起</text>
+</g>
+<!-- upper labels -->
+<text x="360" y="70" text-anchor="middle" fill="#16366f" font-size="16" font-weight="bold">关键里程碑</text>
+<text x="360" y="95" text-anchor="middle" fill="#52647d" font-size="13">从理论基础到学科确立，再到实用系统</text>
+</svg>
+<figcaption>图 H1：人工智能早期关键节点示意（基于公开历史资料整理）。</figcaption>
+</div>
+
+<h3>0.4 简要脉络</h3>
+<div class="timeline">
+<div class="titem"><span class="year">1950s–1960s</span><br>符号主义兴盛，早期程序（逻辑理论家、通用问题求解器 GPS）、LISP 语言诞生；感知机出现。</div>
+<div class="titem"><span class="year">1970s–1980s</span><br>第一次“AI 冬天”（资金与期望落差）；专家系统短暂繁荣后又遇第二次冬天。</div>
+<div class="titem"><span class="year">1990s–2000s</span><br>机器学习方法逐渐主流，统计学习、支持向量机等取得进展；深蓝击败国际象棋世界冠军。</div>
+<div class="titem"><span class="year">2010s 至今</span><br>深度学习复兴（AlexNet 等），大数据与算力推动图像、语音、自然语言突破；Transformer 架构与大语言模型带来生成式 AI 浪潮。</div>
+</div>
+<div class="callout warn"><b>注意：</b>历史并非线性成功。AI 经历过多次“冬天”，今天的成就建立在几十年理论积累、数据积累与算力提升之上。理解起源有助于避免过度神话当前技术。</div>
+</section>
+
+<section class="section" id="definition">
+<h2>01 人工智能是什么？</h2>
+<p class="lead">人工智能（Artificial Intelligence，AI）是计算机科学的重要领域，研究如何让机器完成通常需要人类智能参与的任务。</p>
+<h3>1.1 从词语理解 AI</h3>
+<div class="grid2">
+<div class="card"><h4>Artificial：人工的</h4><p>不是自然生长或自然产生，而是由人类设计、制造或训练出来的。</p></div>
+<div class="card"><h4>Intelligence：智能</h4><p>在具体任务中表现出的感知、理解、学习、推理、规划、沟通和解决问题的能力。</p></div>
+</div>
+<div class="formula">Artificial + Intelligence = Artificial Intelligence</div>
+<div class="callout good"><b>通俗理解：</b>人工智能，就是人类借助计算机、算法和数据，让机器在特定任务中表现出某些类似智能的能力。</div>
+<p>一种实用的现代定义是：AI 系统接收机器或人类提供的输入，推断如何生成预测、内容、建议或决策，并可能影响真实或虚拟环境。不同 AI 系统的自主程度和适应能力并不相同。</p>
+<h3>1.2 AI 模拟或实现哪些能力？</h3>
+<div class="figure">
+<svg viewBox="0 0 820 290" role="img" aria-label="人工智能能力环节示意图">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#6684b9"></path></marker></defs>
+<g fill="#eaf1ff" stroke="#4772bd" stroke-width="2">
+<rect x="18" y="90" width="135" height="90" rx="14"></rect><rect x="178" y="90" width="135" height="90" rx="14"></rect><rect x="338" y="90" width="135" height="90" rx="14"></rect><rect x="498" y="90" width="135" height="90" rx="14"></rect><rect x="658" y="90" width="145" height="90" rx="14"></rect>
+</g>
+<g fill="#173c79" font-size="20" font-weight="bold" text-anchor="middle"><text x="85" y="127">感知</text><text x="245" y="127">理解</text><text x="405" y="127">学习</text><text x="565" y="127">推理</text><text x="730" y="127">决策与行动</text></g>
+<g fill="#52647d" font-size="13" text-anchor="middle"><text x="85" y="153">Perception</text><text x="245" y="153">Representation</text><text x="405" y="153">Learning</text><text x="565" y="153">Reasoning</text><text x="730" y="153">Decision &amp; Action</text></g>
+<g stroke="#6684b9" stroke-width="2.5" marker-end="url(#arr)"><path d="M153 135 H174"></path><path d="M313 135 H334"></path><path d="M473 135 H494"></path><path d="M633 135 H654"></path></g>
+<path d="M730 195 V235 H85 V195" fill="none" stroke="#12a6b5" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"></path>
+<text x="405" y="258" text-anchor="middle" fill="#168b91" font-size="14">根据环境反馈持续调整（并非所有 AI 都会在线学习）</text>
+</svg><figcaption>图 1：一个简化的智能任务流程。实际系统不一定严格按此顺序运行。</figcaption>
+</div>
+<ul>
+<li><b>感知（Perception）：</b>从图像、声音、传感器等输入中提取信息，例如识别人脸、语音转文字。</li>
+<li><b>理解（Understanding）：</b>识别语言含义、场景关系或用户需求。</li>
+<li><b>学习（Learning）：</b>从数据或经验中发现规律，调整模型参数。</li>
+<li><b>推理（Reasoning）：</b>依据事实、规则或模型结果得出结论。</li>
+<li><b>决策（Decision-making）：</b>从可选方案中选择行动，例如规划路线。</li>
+</ul>
+<h3>1.3 AI、机器学习与深度学习的关系</h3>
+<div class="figure">
+<svg viewBox="0 0 760 340" role="img" aria-label="AI机器学习深度学习包含关系">
+<rect x="35" y="22" width="690" height="292" rx="28" fill="#e9f1ff" stroke="#4772bd" stroke-width="2"></rect>
+<text x="75" y="58" fill="#214a8b" font-size="23" font-weight="bold">人工智能 AI</text>
+<rect x="115" y="90" width="555" height="190" rx="24" fill="#d9f4f3" stroke="#16a6a1" stroke-width="2"></rect>
+<text x="150" y="126" fill="#087d7a" font-size="21" font-weight="bold">机器学习 ML</text>
+<rect x="235" y="155" width="310" height="95" rx="20" fill="#fff0d6" stroke="#e5a12a" stroke-width="2"></rect>
+<text x="390" y="193" text-anchor="middle" fill="#9b6410" font-size="22" font-weight="bold">深度学习 DL</text>
+<text x="390" y="221" text-anchor="middle" fill="#8a6b36" font-size="13">多层神经网络</text>
+<text x="72" y="300" fill="#52647d" font-size="13">AI 还包括规则系统、搜索规划、知识表示等非机器学习方法。</text>
+</svg><figcaption>图 2：概念上的包含关系。深度学习是机器学习的一类，机器学习是实现 AI 的重要路径之一。</figcaption>
+</div>
+<div class="callout warn"><b>注意：</b>AI 不等于机器学习，机器学习也不等于深度学习。规则专家系统可以属于 AI，但不一定通过数据训练。</div>
+<h3>1.4 AI 的典型分支与技术</h3>
+<table><tbody><tr><th>领域</th><th>主要任务</th><th>生活中的例子</th></tr>
+<tr><td>机器学习（ML）</td><td>从数据中学习规律并预测</td><td>垃圾邮件识别、信用风险评估</td></tr>
+<tr><td>自然语言处理（NLP）</td><td>处理文本和人类语言</td><td>翻译、摘要、聊天机器人</td></tr>
+<tr><td>计算机视觉（CV）</td><td>理解图像和视频</td><td>人脸识别、目标检测、医学影像</td></tr>
+<tr><td>语音技术</td><td>语音识别、合成和说话人分析</td><td>语音助手、会议转写</td></tr>
+<tr><td>机器人（Robotics）</td><td>感知环境并控制实体设备</td><td>工业机械臂、服务机器人</td></tr>
+<tr><td>专家系统</td><td>用知识库和规则辅助推理</td><td>设备故障诊断、规则咨询</td></tr>
+<tr><td>神经网络</td><td>学习复杂的非线性关系</td><td>图像分类、语音和语言模型</td></tr></tbody></table>
+</section>
+
+<section class="section" id="applications">
+<h2>02 AI 能做什么？——一种通用技术</h2>
+<p class="lead">AI 并非只服务于某个行业。它像电力和互联网一样，可以成为许多行业的基础能力，但不同任务的适用程度差异很大。</p>
+<h3>2.1 头脑风暴：AI 与职业</h3>
+<div class="grid3">
+<div class="card"><h4>教师</h4><p>备课建议、题目生成、学习反馈、辅助批改。</p></div>
+<div class="card"><h4>医生</h4><p>影像辅助分析、病历整理、风险提示。</p></div>
+<div class="card"><h4>工程师</h4><p>设计优化、缺陷检测、设备预测性维护。</p></div>
+<div class="card"><h4>农民</h4><p>作物病害识别、灌溉建议、产量预测。</p></div>
+<div class="card"><h4>律师</h4><p>合同检索、文档归纳、法规信息辅助查询。</p></div>
+<div class="card"><h4>司机</h4><p>路线规划、驾驶辅助、交通状况识别。</p></div>
+</div>
+<div class="callout"><b>课堂讨论：</b>请提出一个职业，列出它每天的 3 项工作，并判断哪些工作可以由 AI 辅助、哪些必须由人负责。能否找到一个完全不受 AI 影响的职业？</div>
+<h3>2.2 典型 AI 任务图解</h3>
+<h4>（1）人脸检测与人脸识别</h4>
+<p><b>人脸检测（Face Detection）</b>回答“图像中哪里有人脸”；<b>人脸识别（Face Recognition）</b>进一步回答“这个人可能是谁”。二者不是同一个任务。</p>
+<div class="figure">
+<svg viewBox="0 0 760 260" role="img" aria-label="人脸检测和识别示意图">
+<rect x="30" y="20" width="205" height="205" rx="12" fill="#dce9f5"></rect><circle cx="132" cy="100" r="48" fill="#e7b99b"></circle><path d="M85 91 Q90 35 140 48 Q180 48 180 100 Q155 75 110 80Z" fill="#34445b"></path><circle cx="115" cy="102" r="4" fill="#24334a"></circle><circle cx="151" cy="102" r="4" fill="#24334a"></circle><path d="M119 128 Q134 140 150 127" fill="none" stroke="#9b5d50" stroke-width="3"></path><path d="M74 225 Q78 170 132 168 Q188 171 194 225" fill="#4f78aa"></path>
+<rect x="77" y="44" width="112" height="126" fill="none" stroke="#e34d55" stroke-width="3" stroke-dasharray="7 4"></rect><text x="132" y="248" text-anchor="middle" fill="#29466e" font-size="15">输入图像</text>
+<path d="M250 125 H310" stroke="#6885ad" stroke-width="3"></path><path d="M300 117 L312 125 L300 133" fill="none" stroke="#6885ad" stroke-width="3"></path>
+<rect x="325" y="45" width="175" height="155" rx="14" fill="#eaf1ff" stroke="#4772bd" stroke-width="2"></rect><text x="412" y="90" text-anchor="middle" fill="#214a8b" font-size="20" font-weight="bold">人脸检测</text><text x="412" y="124" text-anchor="middle" fill="#52647d" font-size="14">定位人脸区域</text><text x="412" y="151" text-anchor="middle" fill="#52647d" font-size="14">边界框 / 特征</text>
+<path d="M510 125 H565" stroke="#6885ad" stroke-width="3"></path><path d="M555 117 L567 125 L555 133" fill="none" stroke="#6885ad" stroke-width="3"></path>
+<rect x="580" y="45" width="155" height="155" rx="14" fill="#e8f8f1" stroke="#16865b" stroke-width="2"></rect><text x="657" y="90" text-anchor="middle" fill="#214a8b" font-size="20" font-weight="bold">身份比对</text><text x="657" y="124" text-anchor="middle" fill="#52647d" font-size="14">特征向量比较</text><text x="657" y="151" text-anchor="middle" fill="#52647d" font-size="14">输出匹配结果</text>
+</svg><figcaption>图 3：人脸识别系统的简化流程示意，非真实身份识别结果。</figcaption>
+</div>
+<h4>（2）情感分析（Sentiment Analysis）</h4>
+<p>输入一段文字，模型判断其中表达的态度或情绪倾向，例如正面、负面或中性。</p>
+<div class="grid3"><div class="card"><b style="color:#16865b">正面 Positive</b><p>“这款电脑运行很流畅，体验不错。”</p></div><div class="card"><b style="color:#c84d52">负面 Negative</b><p>“物流太慢了，包装也有破损。”</p></div><div class="card"><b style="color:#9b7419">中性 Neutral</b><p>“商品于周二送达，型号为 A1。”</p></div></div>
+<p class="small">实际情感分析可能受到反讽、语境、方言和领域差异影响，不能简单把某个词等同于某种情绪。</p>
+<h4>（3）目标检测（Object Detection）</h4>
+<p>目标检测同时完成两个任务：定位物体的位置，并判断物体属于什么类别。图中矩形框称为边界框（Bounding Box）。</p>
+<div class="figure">
+<svg viewBox="0 0 760 310" role="img" aria-label="道路目标检测示意图">
+<rect x="15" y="15" width="730" height="280" rx="12" fill="#dcecf5"></rect><rect x="15" y="170" width="730" height="125" fill="#596577"></rect><path d="M350 170 L300 295 M410 170 L470 295" stroke="#fff" stroke-width="4" stroke-dasharray="22 17"></path>
+<rect x="70" y="145" width="120" height="80" rx="12" fill="#e9a33b"></rect><rect x="88" y="158" width="82" height="28" fill="#bde0ee"></rect><circle cx="100" cy="225" r="14" fill="#27364c"></circle><circle cx="165" cy="225" r="14" fill="#27364c"></circle>
+<circle cx="300" cy="130" r="16" fill="#e7b99b"></circle><path d="M285 149 L315 149 L325 220 L275 220Z" fill="#2874b8"></path><path d="M285 220 L278 260 M315 220 L324 260" stroke="#27364c" stroke-width="10"></path>
+<rect x="490" y="105" width="170" height="100" rx="10" fill="#e7edf5" stroke="#657c99" stroke-width="3"></rect><rect x="505" y="119" width="140" height="54" fill="#a9c5d9"></rect><circle cx="520" cy="205" r="13" fill="#27364c"></circle><circle cx="630" cy="205" r="13" fill="#27364c"></circle>
+<rect x="65" y="135" width="132" height="105" fill="none" stroke="#ed555b" stroke-width="3"></rect><text x="68" y="128" fill="#c33940" font-size="15" font-weight="bold">car 0.97</text>
+<rect x="266" y="106" width="69" height="165" fill="none" stroke="#16a078" stroke-width="3"></rect><text x="268" y="98" fill="#08734e" font-size="15" font-weight="bold">person 0.94</text>
+<rect x="480" y="95" width="190" height="125" fill="none" stroke="#4772bd" stroke-width="3"></rect><text x="482" y="87" fill="#2457a8" font-size="15" font-weight="bold">truck 0.91</text>
+</svg><figcaption>图 4：道路场景目标检测的概念示意图。框旁数字表示示意性的模型置信度，不代表实际测量。</figcaption>
+</div>
+<p><b>目标检测的应用：</b></p>
+<ul><li>自动驾驶：识别车辆、行人、交通标志和障碍物。</li><li>安防监控：检测人员、车辆、包裹或异常活动。</li><li>工业检测：定位缺陷产品、缺失零件和装配异常。</li><li>医学影像：辅助定位影像中的可疑区域，结果需专业人员判断。</li><li>智能零售：识别货架商品、库存状态和顾客行为模式。</li></ul>
+<h4>（4）异常检测（Anomaly Detection）</h4>
+<p>识别明显偏离正常数据模式的样本。异常不一定代表错误，也可能是值得进一步调查的新情况。</p>
+<div class="figure"><svg viewBox="0 0 700 270" role="img" aria-label="异常检测散点图">
+<path d="M65 20 V220 H660" fill="none" stroke="#60718a" stroke-width="2"></path><text x="350" y="258" text-anchor="middle" fill="#52647d">特征 1</text><text x="20" y="125" transform="rotate(-90 20 125)" text-anchor="middle" fill="#52647d">特征 2</text>
+<ellipse cx="350" cy="120" rx="205" ry="76" fill="#dff3ed" stroke="#16865b" stroke-dasharray="6 5" stroke-width="2"></ellipse>
+<g fill="#2388bd"><circle cx="220" cy="120" r="6"></circle><circle cx="250" cy="88" r="6"></circle><circle cx="270" cy="145" r="6"></circle><circle cx="300" cy="105" r="6"></circle><circle cx="320" cy="160" r="6"></circle><circle cx="345" cy="90" r="6"></circle><circle cx="370" cy="130" r="6"></circle><circle cx="390" cy="105" r="6"></circle><circle cx="420" cy="150" r="6"></circle><circle cx="450" cy="95" r="6"></circle><circle cx="480" cy="130" r="6"></circle><circle cx="510" cy="112" r="6"></circle><circle cx="285" cy="120" r="6"></circle><circle cx="400" cy="170" r="6"></circle></g>
+<circle cx="590" cy="42" r="9" fill="#d84e55"></circle><path d="M590 42 L550 25" stroke="#d84e55" stroke-width="2"></path><text x="540" y="20" text-anchor="end" fill="#c33e46" font-size="14" font-weight="bold">异常点</text>
+<text x="350" y="215" text-anchor="middle" fill="#16865b" font-size="13">正常数据的大致分布区域</text></svg><figcaption>图 5：二维特征空间中的异常点示意。实际模型通常需要结合数据分布和业务规则判断。</figcaption></div>
+<h4>（5）意图识别（Intent Recognition）</h4>
+<p>从用户表达中识别其希望系统完成的任务。例如“明天早上八点提醒我开会”可识别为“设置提醒”，并抽取时间和事件等信息。</p>
+<h4>（6）股市预测：AI 能预测吗？</h4>
+<p>模型可以利用历史价格、成交量、宏观指标等估计未来走势或风险，但金融市场受政策、突发事件、群体行为等影响，噪声大且会变化。预测结果不等于确定事实，更不能保证盈利。</p>
+</section>
+
+<section class="section" id="capability">
+<h2>03 如何判断一件事情 AI 能做还是不能做？</h2>
+<h3>3.1 一个便于入门的经验判断</h3>
+<p>Andrew Ng 曾用一个通俗思路帮助公众理解 AI 的能力边界：如果一个普通人能够在很短时间内（例如几秒钟）完成或判断某项简单任务，那么这类任务往往值得考虑用 AI 自动化。</p>
+<div class="callout warn"><b>这只是经验启发，不是严格定律。</b>它不能直接判断任务是否值得自动化，也不能保证模型在真实环境中达到人类水平。任务的风险、数据条件、成本和错误后果同样重要。</div>
+<h3>3.2 AI 通常较擅长的任务特征</h3>
+<ul><li>任务目标相对明确，输入和输出可以定义。</li><li>存在足够多、质量较好的训练数据或明确规则。</li><li>任务中存在可重复的模式，例如识别图像、分类文本。</li><li>结果可以通过客观指标或人工复核进行评价。</li></ul>
+<h3>3.3 AI 容易表现不佳的情形</h3>
+<div class="grid2">
+<div class="card"><h4>少量数据学习复杂概念</h4><p>复杂任务往往需要大量、多样且有代表性的数据。少量样本容易使模型学到偶然规律。</p></div>
+<div class="card"><h4>训练环境与实际环境不同</h4><p>例如模型只用晴天道路图像训练，却要在雨雪、夜间和雾天运行。</p></div>
+<div class="card"><h4>标签不一致或含糊</h4><p>相同质量的产品被不同标注人员标成不同类别，会使模型难以学习稳定规则。</p></div>
+<div class="card"><h4>数据缺乏代表性</h4><p>只在东北地区或只在夜间采集气温数据，不能代表全国、全天候的气温规律。</p></div>
+</div>
+<h3>3.4 数据质量决定模型能力的上限之一</h3>
+<p>训练数据（Training Data）是模型学习的依据。数据准备时至少要检查：</p>
+<table><tbody><tr><th>检查项目</th><th>需要思考的问题</th><th>可能的后果</th></tr>
+<tr><td>代表性</td><td>样本是否覆盖真实应用中的人群、时间、地点和条件？</td><td>模型对某些场景表现差</td></tr>
+<tr><td>准确性</td><td>数据记录是否有错误、缺失或重复？</td><td>学习到错误规律</td></tr>
+<tr><td>标签一致性</td><td>不同标注者是否采用相同判断标准？</td><td>模型目标自相矛盾</td></tr>
+<tr><td>数据泄漏</td><td>测试集信息是否提前进入训练过程？</td><td>测试成绩虚高</td></tr>
+<tr><td>时效性</td><td>数据是否反映当前环境？</td><td>模型逐渐失效</td></tr></tbody></table>
+</section>
+
+<section class="section" id="methods">
+<h2>04 人工智能的实现路径</h2>
+<p class="lead">AI 并非只有一种算法。不同问题可以采用规则、搜索、统计学习、神经网络或多种方法组合。</p>
+<h3>4.1 符号主义（Symbolic AI / Rule-based AI）</h3>
+<p>符号主义把知识表示为符号、事实、逻辑关系和规则，再通过推理机制得到结论。其核心思路是：<b>人类把知识和规则明确告诉机器，机器按规则推导。</b></p>
+<div class="figure"><svg viewBox="0 0 720 220" role="img" aria-label="规则推理流程">
+<rect x="20" y="50" width="170" height="105" rx="12" fill="#eaf1ff" stroke="#4772bd" stroke-width="2"></rect><text x="105" y="87" text-anchor="middle" fill="#214a8b" font-size="18" font-weight="bold">事实 / 输入</text><text x="105" y="117" text-anchor="middle" fill="#52647d" font-size="14">温度过高</text>
+<path d="M195 102 H260" stroke="#7186a6" stroke-width="3"></path><path d="M250 94 L262 102 L250 110" fill="none" stroke="#7186a6" stroke-width="3"></path>
+<rect x="275" y="50" width="180" height="105" rx="12" fill="#fff3df" stroke="#e0a13b" stroke-width="2"></rect><text x="365" y="87" text-anchor="middle" fill="#93610d" font-size="18" font-weight="bold">规则库</text><text x="365" y="117" text-anchor="middle" fill="#765c32" font-size="14">IF 温度高 THEN 报警</text>
+<path d="M460 102 H525" stroke="#7186a6" stroke-width="3"></path><path d="M515 94 L527 102 L515 110" fill="none" stroke="#7186a6" stroke-width="3"></path>
+<rect x="540" y="50" width="160" height="105" rx="12" fill="#e8f8f1" stroke="#16865b" stroke-width="2"></rect><text x="620" y="87" text-anchor="middle" fill="#126744" font-size="18" font-weight="bold">推理结果</text><text x="620" y="117" text-anchor="middle" fill="#52647d" font-size="14">触发报警</text></svg><figcaption>图 6：基于规则的专家系统示意。</figcaption></div>
+<p><b>典型应用：</b>专家系统（Expert Systems）、知识图谱、语义网（Semantic Web）、本体语言 OWL（Web Ontology Language）。</p>
+<div class="grid2"><div class="card"><h4>优点</h4><p>规则明确时容易解释；可直接使用专家知识；不一定需要大量训练数据。</p></div><div class="card"><h4>局限</h4><p>规则编写和维护成本高；面对模糊、不完整或变化复杂的环境时不够灵活。</p></div></div>
+<h3>4.2 数据驱动方法（Machine Learning）</h3>
+<p>机器学习的核心思路是：不必把所有判断规则逐条写出来，而是提供数据和学习目标，让算法从数据中寻找规律，建立模型，再用模型处理新数据。</p>
+<div class="figure"><svg viewBox="0 0 760 220" role="img" aria-label="机器学习训练流程">
+<g fill="#eaf1ff" stroke="#4772bd" stroke-width="2"><rect x="15" y="55" width="145" height="100" rx="12"></rect><rect x="215" y="55" width="145" height="100" rx="12"></rect><rect x="415" y="55" width="145" height="100" rx="12"></rect><rect x="615" y="55" width="130" height="100" rx="12"></rect></g>
+<g fill="#214a8b" font-size="18" font-weight="bold" text-anchor="middle"><text x="87" y="94">训练数据</text><text x="287" y="94">学习算法</text><text x="487" y="94">训练模型</text><text x="680" y="94">预测结果</text></g>
+<g fill="#52647d" font-size="13" text-anchor="middle"><text x="87" y="123">样本 / 特征 / 标签</text><text x="287" y="123">调整模型参数</text><text x="487" y="123">学习数据规律</text><text x="680" y="123">处理新样本</text></g>
+<g stroke="#6884b4" stroke-width="2.5"><path d="M162 105 H210"></path><path d="M362 105 H410"></path><path d="M562 105 H610"></path></g><g fill="#6884b4"><path d="M203 98 L213 105 L203 112"></path><path d="M403 98 L413 105 L403 112"></path><path d="M603 98 L613 105 L603 112"></path></g>
+<path d="M487 165 V190 H287 V165" fill="none" stroke="#12a6b5" stroke-width="2" stroke-dasharray="6 4"></path><text x="387" y="210" text-anchor="middle" fill="#07828a" font-size="13">根据误差调整参数，反复训练</text></svg><figcaption>图 7：机器学习的简化流程。训练完成后，还要用独立数据评估泛化能力。</figcaption></div>
+<p>符号方法与机器学习不是非此即彼。现代 AI 系统可以将规则、知识库、检索、统计模型和神经网络结合起来。</p>
+</section>
+
+<section class="section" id="ml">
+<h2>05 机器学习（Machine Learning）基础</h2>
+<h3>5.1 什么是机器学习？</h3>
+<p>机器学习是 AI 的重要分支。它利用数据和算法建立模型，使计算机能够从样本中学习模式，并对未见过的数据进行预测、分类或决策。</p>
+<div class="callout"><b>一句话：</b>传统编程通常由人写出规则；机器学习则通过样本学习规则的参数化表示。</div>
+<h3>5.2 传统编程与机器学习的区别</h3>
+<table><tbody><tr><th>方式</th><th>输入</th><th>处理方式</th><th>输出</th></tr>
+<tr><td>传统编程</td><td>数据 + 人编写的规则</td><td>程序按规则执行</td><td>结果</td></tr>
+<tr><td>机器学习训练</td><td>数据 + 目标（如标签）</td><td>算法寻找规律、调整参数</td><td>模型</td></tr>
+<tr><td>机器学习预测</td><td>新数据 + 已训练模型</td><td>模型计算输出</td><td>预测结果</td></tr></tbody></table>
+<h3>5.3 三种主要学习范式</h3>
+<div class="grid3">
+<div class="card"><h4>监督学习<br><span class="small">Supervised Learning</span></h4><p>训练数据带有标签（Label），模型学习输入与正确答案之间的关系。</p><p><b>例：</b>邮件 → 垃圾邮件 / 正常邮件。</p></div>
+<div class="card"><h4>无监督学习<br><span class="small">Unsupervised Learning</span></h4><p>训练数据没有预先给定的目标标签，模型寻找数据内部的结构。</p><p><b>例：</b>按消费行为自动划分客户群。</p></div>
+<div class="card"><h4>强化学习<br><span class="small">Reinforcement Learning</span></h4><p>智能体与环境互动，根据奖励或惩罚改进策略。</p><p><b>例：</b>游戏智能体学习行动策略。</p></div>
+</div>
+<h3>5.4 监督学习：分类与回归</h3>
+<div class="figure"><svg viewBox="0 0 760 285" role="img" aria-label="分类与回归示意图">
+<g transform="translate(30,20)"><path d="M35 10 V210 H320" fill="none" stroke="#71809a" stroke-width="2"></path><g fill="#2b83bd"><circle cx="75" cy="165" r="7"></circle><circle cx="100" cy="145" r="7"></circle><circle cx="130" cy="157" r="7"></circle><circle cx="160" cy="115" r="7"></circle><circle cx="190" cy="130" r="7"></circle><circle cx="220" cy="88" r="7"></circle><circle cx="250" cy="98" r="7"></circle><circle cx="280" cy="55" r="7"></circle></g><path d="M65 178 L290 45" stroke="#d68a28" stroke-width="3"></path><text x="175" y="245" text-anchor="middle" fill="#214a8b" font-size="18" font-weight="bold">回归 Regression</text><text x="175" y="266" text-anchor="middle" fill="#52647d" font-size="13">预测连续数值</text></g>
+<g transform="translate(405,20)"><path d="M35 10 V210 H320" fill="none" stroke="#71809a" stroke-width="2"></path><g fill="#2b83bd"><circle cx="80" cy="55" r="8"></circle><circle cx="110" cy="85" r="8"></circle><circle cx="145" cy="60" r="8"></circle><circle cx="175" cy="95" r="8"></circle><circle cx="95" cy="160" r="8"></circle><circle cx="140" cy="180" r="8"></circle><circle cx="180" cy="150" r="8"></circle></g><g fill="#d95a5a"><rect x="230" y="48" width="15" height="15"></rect><rect x="265" y="75" width="15" height="15"></rect><rect x="225" y="120" width="15" height="15"></rect><rect x="270" y="160" width="15" height="15"></rect></g><path d="M205 20 V205" stroke="#d68a28" stroke-width="3" stroke-dasharray="6 4"></path><text x="175" y="245" text-anchor="middle" fill="#214a8b" font-size="18" font-weight="bold">分类 Classification</text><text x="175" y="266" text-anchor="middle" fill="#52647d" font-size="13">预测类别 / 标签</text></g>
+</svg><figcaption>图 8：回归预测连续数值；分类预测离散类别。示意图并非真实数据。</figcaption></div>
+<h4>常见监督学习算法</h4>
+<table><tbody><tr><th>算法</th><th>英文</th><th>常见用途</th></tr>
+<tr><td>线性回归</td><td>Linear Regression</td><td>连续数值预测</td></tr>
+<tr><td>逻辑回归</td><td>Logistic Regression</td><td>分类概率预测</td></tr>
+<tr><td>决策树</td><td>Decision Tree</td><td>分类、回归</td></tr>
+<tr><td>支持向量机</td><td>Support Vector Machine, SVM</td><td>分类、回归</td></tr>
+<tr><td>k 近邻</td><td>K-Nearest Neighbors, KNN</td><td>分类、回归</td></tr>
+<tr><td>随机森林</td><td>Random Forest</td><td>分类、回归</td></tr>
+<tr><td>梯度提升</td><td>Gradient Boosting / XGBoost</td><td>分类、回归</td></tr></tbody></table>
+<h4>无监督学习：聚类与降维</h4>
+<ul><li><b>聚类（Clustering）：</b>将相似样本分到同一组。常见算法：K-means、层次聚类。</li><li><b>降维（Dimensionality Reduction）：</b>在尽量保留重要信息的前提下减少特征数量。常见方法：主成分分析（PCA）、自编码器。</li></ul>
+<div class="figure"><svg viewBox="0 0 720 240" role="img" aria-label="K means聚类示意图">
+<path d="M45 15 V205 H690" fill="none" stroke="#71809a" stroke-width="2"></path>
+<g fill="#2b83bd"><circle cx="115" cy="65" r="7"></circle><circle cx="145" cy="90" r="7"></circle><circle cx="175" cy="55" r="7"></circle><circle cx="200" cy="105" r="7"></circle><circle cx="155" cy="130" r="7"></circle></g>
+<g fill="#e09a32"><circle cx="350" cy="60" r="7"></circle><circle cx="390" cy="85" r="7"></circle><circle cx="420" cy="45" r="7"></circle><circle cx="440" cy="105" r="7"></circle><circle cx="375" cy="125" r="7"></circle></g>
+<g fill="#26966c"><circle cx="565" cy="145" r="7"></circle><circle cx="600" cy="170" r="7"></circle><circle cx="625" cy="130" r="7"></circle><circle cx="650" cy="185" r="7"></circle><circle cx="575" cy="195" r="7"></circle></g>
+<g stroke="#173c79" stroke-width="3"><path d="M148 86 l-10 -10 m10 10 l10 -10 m-10 10 v-20"></path><path d="M395 83 l-10 -10 m10 10 l10 -10 m-10 10 v-20"></path><path d="M605 165 l-10 -10 m10 10 l10 -10 m-10 10 v-20"></path></g>
+<text x="160" y="225" text-anchor="middle" fill="#52647d" font-size="13">簇 A</text><text x="395" y="225" text-anchor="middle" fill="#52647d" font-size="13">簇 B</text><text x="610" y="225" text-anchor="middle" fill="#52647d" font-size="13">簇 C</text></svg><figcaption>图 9：K-means 聚类的结果示意。算法需要预先指定簇数 K。</figcaption></div>
+<h4>K-means 的基本步骤</h4>
+<div class="step"><span class="num">1</span><div>指定簇数 K，并初始化 K 个聚类中心（质心）。</div></div>
+<div class="step"><span class="num">2</span><div>计算每个样本到各质心的距离，将样本分配给最近的质心。</div></div>
+<div class="step"><span class="num">3</span><div>根据每个簇中的样本重新计算质心。</div></div>
+<div class="step"><span class="num">4</span><div>重复分配和更新，直到结果基本稳定或达到迭代上限。</div></div>
+<p>层次聚类（Hierarchical Clustering）则逐步合并小簇或拆分大簇，形成树状图（Dendrogram），有助于观察不同层级的群组关系。</p>
+<h3>5.5 强化学习（Reinforcement Learning）</h3>
+<p>强化学习通过“状态—行动—反馈”的循环学习策略。学习者通常称为智能体（Agent），它与环境（Environment）互动并获得奖励（Reward）。</p>
+<div class="figure"><svg viewBox="0 0 720 250" role="img" aria-label="强化学习循环">
+<rect x="265" y="20" width="190" height="75" rx="14" fill="#eaf1ff" stroke="#4772bd" stroke-width="2"></rect><text x="360" y="51" text-anchor="middle" fill="#214a8b" font-size="20" font-weight="bold">智能体 Agent</text><text x="360" y="75" text-anchor="middle" fill="#52647d" font-size="13">选择行动</text>
+<rect x="265" y="155" width="190" height="75" rx="14" fill="#e8f8f1" stroke="#16865b" stroke-width="2"></rect><text x="360" y="186" text-anchor="middle" fill="#126744" font-size="20" font-weight="bold">环境 Environment</text><text x="360" y="210" text-anchor="middle" fill="#52647d" font-size="13">状态变化并反馈</text>
+<path d="M455 55 H570 V190 H460" fill="none" stroke="#4772bd" stroke-width="3"></path><path d="M470 182 L458 190 L470 198" fill="none" stroke="#4772bd" stroke-width="3"></path><text x="585" y="115" fill="#2457a8" font-size="14">行动 Action</text>
+<path d="M265 190 H145 V55 H260" fill="none" stroke="#16865b" stroke-width="3"></path><path d="M250 47 L262 55 L250 63" fill="none" stroke="#16865b" stroke-width="3"></path><text x="25" y="115" fill="#16865b" font-size="14">状态 + 奖励</text></svg><figcaption>图 10：强化学习的交互循环。</figcaption></div>
+<p><b>例子：</b>训练游戏智能体。成功到达目标获得正奖励，撞墙或失败获得负奖励；智能体反复尝试，逐步调整行动策略。</p>
+<div class="callout">强化学习不是简单地“模仿人类认知”。它是一种基于环境反馈、奖励信号和策略优化的学习范式。</div>
+</section>
+
+<section class="section" id="regression">
+<h2>06 回归分析（Regression Analysis）</h2>
+<p class="lead">回归分析用于研究一个或多个自变量与因变量之间的关系，并常用于预测连续数值。</p>
+<h3>6.1 从一个生活例子开始</h3>
+<p><b>传统方法：</b>小马现在有存款 500 元，之后每个月固定存下 1000 元。问第 12 个月后有多少钱？</p>
+<div class="formula">存款 = 500 + 1000 × 12 = 12,500 元</div>
+<p>这是根据已知规则直接计算。假设我们不知道固定的存款规则，但拥有小马过去每个月的存款记录，就可以尝试用机器学习拟合数据并预测第 12 个月的存款。</p>
+<h3>6.2 从数据中寻找规律</h3>
+<table><tbody><tr><th>月份 x</th><th>存款 y（元）</th></tr><tr><td>1</td><td>1,500</td></tr><tr><td>2</td><td>2,500</td></tr><tr><td>3</td><td>3,500</td></tr><tr><td>4</td><td>4,500</td></tr><tr><td>5</td><td>5,500</td></tr><tr><td>6</td><td>6,500</td></tr></tbody></table>
+<p>观察数据，可以发现月份增加时，存款大约每月增加 1000 元。线性模型可以写为：</p>
+<div class="formula">ŷ = wx + b</div>
+<p>其中，x 是月份，ŷ 是模型预测的存款；w 是斜率（每月增加量），b 是截距（初始项）。对于上面的理想数据，w = 1000，b = 500。</p>
+<div class="figure"><svg viewBox="0 0 720 330" role="img" aria-label="存款数据线性回归图">
+<path d="M65 25 V270 H675" fill="none" stroke="#71809a" stroke-width="2"></path><g stroke="#e0e6ef"><path d="M65 220 H675"></path><path d="M65 170 H675"></path><path d="M65 120 H675"></path><path d="M65 70 H675"></path></g>
+<path d="M110 235 L610 35" stroke="#e09a32" stroke-width="4"></path>
+<g fill="#267eb5" stroke="white" stroke-width="2"><circle cx="110" cy="235" r="7"></circle><circle cx="210" cy="195" r="7"></circle><circle cx="310" cy="155" r="7"></circle><circle cx="410" cy="115" r="7"></circle><circle cx="510" cy="75" r="7"></circle><circle cx="610" cy="35" r="7"></circle></g>
+<g fill="#52647d" font-size="13"><text x="110" y="292" text-anchor="middle">1</text><text x="210" y="292" text-anchor="middle">2</text><text x="310" y="292" text-anchor="middle">3</text><text x="410" y="292" text-anchor="middle">4</text><text x="510" y="292" text-anchor="middle">5</text><text x="610" y="292" text-anchor="middle">6</text><text x="365" y="320" text-anchor="middle">月份 x</text><text x="15" y="150" transform="rotate(-90 15 150)" text-anchor="middle">存款（示意刻度）</text></g>
+<text x="500" y="24" fill="#b6781b" font-size="14">拟合直线：ŷ = 1000x + 500</text></svg><figcaption>图 11：存款数据与线性模型示意。图中纵轴仅作示意，重点是观察线性关系。</figcaption></div>
+<p>若使用这个模型预测第 12 个月：ŷ = 1000 × 12 + 500 = 12,500 元。模型预测成立的前提是原有趋势继续保持。</p>
+<div class="callout warn"><b>模型不等于现实规律：</b>如果小马中途停止存款、改变存款金额，原模型就可能不再适用。预测永远依赖数据和假设。</div>
+<h3>6.3 线性回归（Linear Regression）</h3>
+<p>简单线性回归用一条直线描述一个自变量 x 与因变量 y 的关系：</p>
+<div class="formula">ŷ = wx + b</div>
+<p>多元线性回归使用多个自变量：</p>
+<div class="formula">ŷ = w₁x₁ + w₂x₂ + … + wₙxₙ + b</div>
+<p>例如预测房价时，输入特征可能包括面积、房间数、房龄和地段等。模型通过训练数据估计各个参数。</p>
+<h3>6.4 多项式回归与逻辑回归</h3>
+<ul><li><b>多项式回归（Polynomial Regression）：</b>通过加入 x²、x³ 等项拟合弯曲趋势，仍然可以用于连续数值预测。</li><li><b>逻辑回归（Logistic Regression）：</b>名称中有“回归”，但通常用于分类，通过 Sigmoid 等函数输出类别概率，下一节详细介绍。</li></ul>
+<h3>6.5 模型评估：R²、MSE 和 RMSE</h3>
+<ul><li><b>R²（决定系数）：</b>描述模型对数据变异的解释程度。越接近 1 通常表示拟合越好，但不能单独证明模型可靠。</li><li><b>MSE（Mean Squared Error）：</b>预测误差平方的平均值。</li><li><b>RMSE（Root Mean Squared Error）：</b>MSE 开平方，单位与目标变量相同。</li></ul>
+<div class="formula">MSE = (1/n) Σᵢ (yᵢ − ŷᵢ)²</div>
+</section>
+
+<!-- ==================== 大幅扩展的损失函数部分 ==================== -->
+<section class="section" id="loss">
+<h2>07 损失函数（Loss Function）与梯度下降（详解）</h2>
+<p class="lead">损失函数是机器学习训练的核心“评分表”：它告诉我们模型当前预测有多差，并指导参数如何调整。本节给出详细计算过程、两个完整例子以及课堂练习。</p>
+
+<h3>7.1 什么是损失？为什么要平方？</h3>
+<p>机器学习模型给出预测值 ŷ，真实值为 y。两者之间的差异称为误差（Error）。损失函数（Loss Function）将误差转化为一个数值，用来衡量模型预测得有多差。</p>
+<div class="formula">误差：e = y − ŷ</div>
+<div class="formula">单个样本平方损失：L = (y − ŷ)²</div>
+<p>为什么要用平方而不是直接用误差？</p>
+<ul>
+<li><b>消除正负抵消：</b>误差 +3 和 −3 同样不好，平方后都变成 9，不会互相抵消。</li>
+<li><b>惩罚大误差更重：</b>误差从 2 变成 4，平方从 4 变成 16，大错误会被更严厉地惩罚，促使模型优先修正明显偏差。</li>
+<li><b>数学上便于求导：</b>平方函数处处可微，适合用梯度下降等优化方法。</li>
+</ul>
+<p>训练的一个重要目标是找到合适的模型参数，使训练目标对应的平均损失尽可能小。</p>
+
+<h3>7.2 均方误差（MSE）的完整计算步骤</h3>
+<p>对 n 个样本，均方误差的计算公式为：</p>
+<div class="formula">MSE = (1/n) Σᵢ₌₁ⁿ (yᵢ − ŷᵢ)²</div>
+<p><b>手工计算四步：</b></p>
+<div class="step"><span class="num">1</span><div>对每个样本，计算误差 eᵢ = yᵢ − ŷᵢ（真实值减去预测值）。</div></div>
+<div class="step"><span class="num">2</span><div>将每个误差平方：eᵢ²。</div></div>
+<div class="step"><span class="num">3</span><div>把所有平方误差相加，得到平方误差总和（Sum of Squared Errors, SSE）。</div></div>
+<div class="step"><span class="num">4</span><div>用总和除以样本数 n，得到 MSE。</div></div>
+<p>RMSE 则是对 MSE 开平方：RMSE = √MSE，单位与原始目标变量一致，更易于解释。</p>
+
+<h3>7.3 详细例子一：三个样本的 MSE</h3>
+<p>假设有 3 个样本，真实值与预测值如下：</p>
+<table>
+<tbody><tr><th>样本</th><th>真实值 y</th><th>预测值 ŷ</th><th>误差 e = y−ŷ</th><th>平方误差 e²</th></tr>
+<tr><td>1</td><td>3</td><td>2</td><td>1</td><td>1</td></tr>
+<tr><td>2</td><td>5</td><td>4</td><td>1</td><td>1</td></tr>
+<tr><td>3</td><td>7</td><td>8</td><td>−1</td><td>1</td></tr>
+</tbody></table>
+<p>计算过程：</p>
+<ul>
+<li>平方误差总和 SSE = 1 + 1 + 1 = 3</li>
+<li>MSE = 3 / 3 = 1</li>
+<li>RMSE = √1 = 1</li>
+</ul>
+<div class="formula">MSE = (1 + 1 + 1) / 3 = 1</div>
+<p>误差平方后，正负误差不会互相抵消，较大的误差也会受到更大惩罚。</p>
+
+<h3>7.4 详细例子二：房价预测的 MSE 与 RMSE</h3>
+<p>假设某模型预测四套房屋价格（单位：万元）：</p>
+<table>
+<tbody><tr><th>房屋</th><th>真实价格 y</th><th>预测价格 ŷ</th><th>误差 e</th><th>平方误差 e²</th></tr>
+<tr><td>A</td><td>200</td><td>210</td><td>−10</td><td>100</td></tr>
+<tr><td>B</td><td>350</td><td>340</td><td>10</td><td>100</td></tr>
+<tr><td>C</td><td>275</td><td>295</td><td>−20</td><td>400</td></tr>
+<tr><td>D</td><td>410</td><td>400</td><td>10</td><td>100</td></tr>
+</tbody></table>
+<p>计算过程：</p>
+<ul>
+<li>SSE = 100 + 100 + 400 + 100 = 700</li>
+<li>MSE = 700 / 4 = 175</li>
+<li>RMSE = √175 ≈ 13.23（万元）</li>
+</ul>
+<div class="callout good"><b>解读：</b>平均来看，模型预测偏离真实价格约 13.2 万元。房屋 C 的误差最大（20 万元），对 MSE 贡献最大（400），说明平方损失对大误差更敏感。</div>
+
+<div class="figure">
+<svg viewBox="0 0 720 280" role="img" aria-label="误差与平方误差对比示意">
+<path d="M60 30 V230 H680" fill="none" stroke="#71809a" stroke-width="2"></path>
+<!-- bars for error -->
+<rect x="120" y="150" width="50" height="60" fill="#4772bd"></rect><text x="145" y="250" text-anchor="middle" fill="#52647d" font-size="12">e=−10</text>
+<rect x="220" y="150" width="50" height="60" fill="#4772bd"></rect><text x="245" y="250" text-anchor="middle" fill="#52647d" font-size="12">e=+10</text>
+<rect x="320" y="90" width="50" height="120" fill="#c84d52"></rect><text x="345" y="250" text-anchor="middle" fill="#52647d" font-size="12">e=−20</text>
+<rect x="420" y="150" width="50" height="60" fill="#4772bd"></rect><text x="445" y="250" text-anchor="middle" fill="#52647d" font-size="12">e=+10</text>
+<!-- squared -->
+<text x="145" y="140" text-anchor="middle" fill="#214a8b" font-size="13">100</text>
+<text x="245" y="140" text-anchor="middle" fill="#214a8b" font-size="13">100</text>
+<text x="345" y="80" text-anchor="middle" fill="#c84d52" font-size="13" font-weight="bold">400</text>
+<text x="445" y="140" text-anchor="middle" fill="#214a8b" font-size="13">100</text>
+<text x="360" y="30" text-anchor="middle" fill="#16366f" font-size="15" font-weight="bold">平方误差对比：大误差被显著放大</text>
+</svg>
+<figcaption>图 L1：房屋 C 的误差绝对值是其他样本的两倍，平方后却达到四倍，体现了 MSE 对大误差的惩罚。</figcaption>
+</div>
+
+<h3>7.5 梯度下降（Gradient Descent）简述与数值示意</h3>
+<p>梯度下降是一种常见的优化算法。可以把损失函数想象成一座山：当前位置的高度代表损失值，算法沿着使损失下降的方向逐步移动，寻找较低的位置。</p>
+<div class="formula">新参数 = 旧参数 − 学习率 × 梯度</div>
+<div class="formula">θ ← θ − α · ∇J(θ)</div>
+<ul>
+<li><b>θ：</b>模型参数。</li>
+<li><b>J(θ)：</b>关于参数的损失或成本函数。</li>
+<li><b>∇J(θ)：</b>梯度，表示函数在各参数方向上的变化信息。</li>
+<li><b>α：</b>学习率（Learning Rate），控制每次更新的步长。</li>
+</ul>
+<p><b>简单一维示意：</b>假设损失函数 f(w) = (w − 3)²，最小值在 w = 3。从 w = 0 开始，学习率 α = 0.1：</p>
+<table>
+<tbody><tr><th>步数</th><th>当前 w</th><th>梯度 2(w−3)</th><th>更新后 w</th><th>当前损失</th></tr>
+<tr><td>0</td><td>0.00</td><td>−6.00</td><td>0.60</td><td>9.00</td></tr>
+<tr><td>1</td><td>0.60</td><td>−4.80</td><td>1.08</td><td>5.76</td></tr>
+<tr><td>2</td><td>1.08</td><td>−3.84</td><td>1.46</td><td>3.69</td></tr>
+<tr><td>3</td><td>1.46</td><td>−3.07</td><td>1.77</td><td>2.36</td></tr>
+<tr><td>4</td><td>1.77</td><td>−2.46</td><td>2.02</td><td>1.51</td></tr>
+</tbody></table>
+<p>可以看到参数逐步向 3 靠近，损失不断下降。学习率过大可能导致震荡或发散，过小则收敛缓慢。</p>
+<div class="callout warn"><b>学习率太大：</b>可能越过最低点，甚至震荡或发散。<b>学习率太小：</b>收敛可能非常慢。梯度下降找到的通常是局部或数值意义上的低点，并不保证所有复杂问题都能找到全局最优解。</div>
+
+<h3>7.6 交互理解：学习率大小</h3>
+<div class="card">
+<p><b>拖动滑块，观察步长变化：</b></p>
+<div class="controls"><label for="lr">学习率：</label><input id="lr" type="range" min="1" max="10" value="4"><b id="lrval">0.04</b></div>
+<div id="lrdesc" class="callout">适中的学习率：通常可以较稳定地向低损失区域移动。</div>
+<p class="small">这是概念演示，不是实际训练过程的数值模拟。</p>
+</div>
+
+<h3>7.7 课堂练习（损失函数计算）</h3>
+<p>请独立完成以下两道题，再点击按钮查看参考答案与解析。</p>
+
+<div class="quiz" data-answer="b" data-explain="误差分别为 4−5=−1、7−6=1、9−10=−1。平方后均为 1，总和 3，MSE = 3/3 = 1。">
+<p>练习 1：真实值 [4, 7, 9]，预测值 [5, 6, 10]。MSE 等于多少？</p>
+<label><input type="radio" name="lossq1" value="a"> A. 0.5</label>
+<label><input type="radio" name="lossq1" value="b"> B. 1</label>
+<label><input type="radio" name="lossq1" value="c"> C. 3</label>
+<label><input type="radio" name="lossq1" value="d"> D. 9</label>
+<div class="feedback"></div>
+</div>
+
+<div class="quiz" data-answer="c" data-explain="误差：10−8=2 → 4；20−22=−2 → 4；15−15=0 → 0；30−25=5 → 25。SSE=4+4+0+25=33，MSE=33/4=8.25，RMSE=√8.25≈2.87。">
+<p>练习 2：真实值 [10, 20, 15, 30]，预测值 [8, 22, 15, 25]。下列哪个最接近 RMSE？</p>
+<label><input type="radio" name="lossq2" value="a"> A. 1.5</label>
+<label><input type="radio" name="lossq2" value="b"> B. 2.0</label>
+<label><input type="radio" name="lossq2" value="c"> C. 2.9</label>
+<label><input type="radio" name="lossq2" value="d"> D. 8.25</label>
+<div class="feedback"></div>
+</div>
+
+<button onclick="checkLossQuiz()">检查答案</button>
+<button class="secondary" onclick="resetLossQuiz()">重新作答</button>
+<span id="lossscore" style="margin-left:12px;font-weight:bold"></span>
+
+<div class="callout"><b>练习提示：</b>先写误差列，再写平方列，最后求和除以样本数。RMSE 是对 MSE 开根号。练习 2 的 D 选项其实是 MSE 的值，注意区分。</div>
+</section>
+
+<section class="section" id="logistic">
+<h2>08 逻辑回归（Logistic Regression）与分类</h2>
+<p>逻辑回归常用于二分类问题，例如预测邮件是否为垃圾邮件、用户是否购买产品、设备是否发生故障。</p>
+<h3>8.1 为什么不能直接用普通直线作为概率？</h3>
+<p>线性回归的输出可以是任意实数，可能小于 0 或大于 1；概率则必须位于 0 到 1 之间。逻辑回归使用 Sigmoid 函数把线性组合转换为概率。</p>
+<div class="formula">z = w₁x₁ + w₂x₂ + … + b</div>
+<div class="formula">σ(z) = 1 / (1 + e<sup>−z</sup>)</div>
+<div class="figure"><svg viewBox="0 0 720 300" role="img" aria-label="Sigmoid函数曲线">
+<path d="M55 20 V245 H680" fill="none" stroke="#71809a" stroke-width="2"></path><path d="M55 45 H680 M55 132 H680 M55 220 H680" stroke="#e1e7ef" stroke-dasharray="5 4"></path>
+<path d="M75 220 C190 220 235 216 280 190 C330 160 350 100 400 75 C455 45 520 45 650 45" fill="none" stroke="#2457c5" stroke-width="4"></path>
+<g fill="#52647d" font-size="13"><text x="35" y="49">1</text><text x="35" y="136">0.5</text><text x="35" y="224">0</text><text x="360" y="280" text-anchor="middle">输入 z</text><text x="15" y="140" transform="rotate(-90 15 140)" text-anchor="middle">输出概率</text><text x="390" y="128" fill="#2457c5">σ(z)</text></g></svg><figcaption>图 14：Sigmoid 函数将任意实数映射到 0 到 1 之间。</figcaption></div>
+<p>例如模型输出 P(购买)=0.82。若分类阈值设为 0.5，则预测为“购买”；若低于 0.5，则预测为“不购买”。阈值可以根据业务目标调整。</p>
+<div class="callout warn"><b>重要区别：</b>逻辑回归虽然名称含“回归”，但在机器学习中主要作为分类算法使用。它输出概率或得分，再根据阈值确定类别。</div>
+</section>
+
+<section class="section" id="fit">
+<h2>09 模型拟合：欠拟合与过拟合</h2>
+<p>训练模型的目标不是把训练数据全部记住，而是学到能够推广到新数据的规律。模型对训练样本的拟合程度与对新样本的表现需要平衡。</p>
+<div class="grid3">
+<div class="card"><h4 style="color:#c84d52">欠拟合 Underfitting</h4><p>模型过于简单，连训练数据中的主要规律都没有学好。</p><p class="small">表现：训练误差高，测试误差也高。</p></div>
+<div class="card"><h4 style="color:#16865b">适度拟合 Good fit</h4><p>模型抓住主要规律，同时不过分追随随机噪声。</p><p class="small">表现：训练和测试表现都较好。</p></div>
+<div class="card"><h4 style="color:#c84d52">过拟合 Overfitting</h4><p>模型过度记住训练数据中的细节和噪声。</p><p class="small">表现：训练误差低，测试误差明显较高。神经网络中隐藏层神经元过多时更容易出现。</p></div>
+</div>
+<div class="figure"><svg viewBox="0 0 760 300" role="img" aria-label="欠拟合适度拟合过拟合示意图">
+<g transform="translate(10,10)"><path d="M25 10 V220 H225" fill="none" stroke="#8492a7" stroke-width="1.5"></path><g fill="#2b83bd"><circle cx="55" cy="165" r="5"></circle><circle cx="85" cy="140" r="5"></circle><circle cx="110" cy="130" r="5"></circle><circle cx="140" cy="95" r="5"></circle><circle cx="175" cy="85" r="5"></circle><circle cx="205" cy="55" r="5"></circle></g><path d="M40 145 L210 125" stroke="#d95b5b" stroke-width="3"></path><text x="125" y="255" text-anchor="middle" fill="#c84d52" font-size="16">欠拟合</text></g>
+<g transform="translate(265,10)"><path d="M25 10 V220 H225" fill="none" stroke="#8492a7" stroke-width="1.5"></path><g fill="#2b83bd"><circle cx="55" cy="165" r="5"></circle><circle cx="85" cy="140" r="5"></circle><circle cx="110" cy="130" r="5"></circle><circle cx="140" cy="95" r="5"></circle><circle cx="175" cy="85" r="5"></circle><circle cx="205" cy="55" r="5"></circle></g><path d="M40 180 Q100 130 125 125 T215 42" stroke="#16865b" stroke-width="3" fill="none"></path><text x="125" y="255" text-anchor="middle" fill="#16865b" font-size="16">适度拟合</text></g>
+<g transform="translate(520,10)"><path d="M25 10 V220 H225" fill="none" stroke="#8492a7" stroke-width="1.5"></path><g fill="#2b83bd"><circle cx="55" cy="165" r="5"></circle><circle cx="85" cy="140" r="5"></circle><circle cx="110" cy="130" r="5"></circle><circle cx="140" cy="95" r="5"></circle><circle cx="175" cy="85" r="5"></circle><circle cx="205" cy="55" r="5"></circle></g><path d="M40 190 Q55 170 55 165 Q70 130 85 140 Q95 160 110 130 Q125 70 140 95 Q155 125 175 85 Q190 35 205 55 Q220 70 225 20" stroke="#d95b5b" stroke-width="3" fill="none"></path><text x="125" y="255" text-anchor="middle" fill="#c84d52" font-size="16">过拟合</text></g>
+</svg><figcaption>图 15：三种拟合情况的概念示意。实际模型可能是高维、非线性的。</figcaption></div>
+<h3>9.1 如何发现欠拟合与过拟合？</h3>
+<table><tbody><tr><th>现象</th><th>训练集表现</th><th>验证 / 测试集表现</th><th>常见改进思路</th></tr>
+<tr><td>欠拟合</td><td>差</td><td>差</td><td>增加合理特征、提高模型表达能力、适当减少正则化</td></tr>
+<tr><td>过拟合</td><td>很好</td><td>差</td><td>增加数据、数据增强、正则化、简化模型、早停</td></tr>
+<tr><td>较好泛化</td><td>较好</td><td>较好且接近</td><td>继续监控新数据表现</td></tr></tbody></table>
+<p>常见的数据划分方式：训练集（Training Set）用于学习参数；验证集（Validation Set）用于选择模型和调节超参数；测试集（Test Set）用于最终评估。测试集不应反复用于调参。</p>
+</section>
+
+<section class="section" id="metrics">
+<h2>10 分类模型评价：混淆矩阵</h2>
+<p>分类模型不能只看“准确率”。当正负样本数量不平衡，或漏检与误报的代价不同时，需要结合多种指标。</p>
+<h3>10.1 二分类混淆矩阵（Confusion Matrix）</h3>
+<table><tbody><tr><th rowspan="2">真实类别</th><th colspan="2" style="text-align:center">模型预测类别</th></tr><tr><th>预测为正 Positive</th><th>预测为负 Negative</th></tr><tr><th>真实为正</th><td style="background:#e7f7ee"><b>TP</b><br>真正例：正样本预测正确</td><td style="background:#fff0ed"><b>FN</b><br>假负例：漏报</td></tr><tr><th>真实为负</th><td style="background:#fff7e8"><b>FP</b><br>假正例：误报</td><td style="background:#eaf1ff"><b>TN</b><br>真负例：负样本预测正确</td></tr></tbody></table>
+<p>例如：把“患病”定义为正类。TP 是正确识别出的患者；FN 是实际患病但模型判为未患病的人；FP 是实际未患病却被模型判为患病的人；TN 是正确识别的未患病者。</p>
+<h3>10.2 常用评价指标</h3>
+<div class="formula">Accuracy = (TP + TN) / (TP + TN + FP + FN)</div>
+<p><b>准确率（Accuracy）：</b>所有样本中预测正确的比例。</p>
+<div class="formula">Precision = TP / (TP + FP)</div>
+<p><b>精确率（Precision）：</b>模型预测为正的样本中，真正为正的比例。关注误报。</p>
+<div class="formula">Recall = TP / (TP + FN)</div>
+<p><b>召回率（Recall）：</b>所有真实正样本中，被模型找出来的比例。关注漏报。</p>
+<div class="formula">F1 = 2 × Precision × Recall / (Precision + Recall)</div>
+<p><b>F1 分数：</b>精确率和召回率的调和平均数。</p>
+<div class="formula">Specificity = TN / (TN + FP)</div>
+<p><b>特异度（Specificity）：</b>所有真实负样本中，被正确识别为负的比例。</p>
+<h3>10.3 通过数字计算指标</h3>
+<p>假设模型检测 100 个样本：TP=40，FN=10，FP=10，TN=40。</p>
+<table><tbody><tr><th>指标</th><th>计算</th><th>结果</th></tr><tr><td>Accuracy</td><td>(40+40)/100</td><td>80%</td></tr><tr><td>Precision</td><td>40/(40+10)</td><td>80%</td></tr><tr><td>Recall</td><td>40/(40+10)</td><td>80%</td></tr><tr><td>F1</td><td>2×0.8×0.8/(0.8+0.8)</td><td>80%</td></tr><tr><td>Specificity</td><td>40/(40+10)</td><td>80%</td></tr></tbody></table>
+<div class="callout warn"><b>准确率陷阱：</b>假设 1000 人中只有 10 人患病。模型把所有人都预测为“未患病”，准确率仍有 99%，但一个患者也没找出来。因此医学筛查等任务必须关注召回率、特异度等指标。</div>
+</section>
+
+<section class="section" id="mlp">
+<h2>11 多层感知器（MLP）与神经网络</h2>
+<h3>11.1 为什么需要神经网络？</h3>
+<p>在一些任务中，输入数据维度很高、特征关系复杂。例如一张 100×100 像素的灰度图像就有 10,000 个像素值。若只依赖简单模型或人工设计少量规则，可能难以表达复杂的模式。</p>
+<p>神经网络通过多个相互连接的计算单元和非线性激活函数，逐层组合特征表示，从而学习复杂关系。</p>
+<h3>11.2 人工神经元的基本结构</h3>
+<div class="figure"><svg viewBox="0 0 720 270" role="img" aria-label="人工神经元结构">
+<g fill="#eaf1ff" stroke="#4772bd" stroke-width="2"><rect x="25" y="28" width="100" height="45" rx="10"></rect><rect x="25" y="105" width="100" height="45" rx="10"></rect><rect x="25" y="182" width="100" height="45" rx="10"></rect></g>
+<g fill="#214a8b" font-size="16" text-anchor="middle"><text x="75" y="57">x₁</text><text x="75" y="134">x₂</text><text x="75" y="211">x₃</text></g>
+<g stroke="#91a4c3" stroke-width="2"><path d="M125 50 L300 120"></path><path d="M125 127 L300 127"></path><path d="M125 204 L300 134"></path></g>
+<circle cx="345" cy="127" r="48" fill="#fff0d6" stroke="#e0a13b" stroke-width="3"></circle><text x="345" y="121" text-anchor="middle" fill="#93610d" font-size="19" font-weight="bold">Σ</text><text x="345" y="145" text-anchor="middle" fill="#93610d" font-size="13">加权求和</text>
+<path d="M393 127 H470" stroke="#7186a6" stroke-width="3"></path><path d="M460 119 L472 127 L460 135" fill="none" stroke="#7186a6" stroke-width="3"></path>
+<rect x="480" y="88" width="105" height="78" rx="12" fill="#e8f8f1" stroke="#16865b" stroke-width="2"></rect><text x="532" y="119" text-anchor="middle" fill="#126744" font-size="16" font-weight="bold">激活函数</text><text x="532" y="143" text-anchor="middle" fill="#52647d" font-size="13">f(z)</text>
+<path d="M586 127 H655" stroke="#7186a6" stroke-width="3"></path><path d="M645 119 L657 127 L645 135" fill="none" stroke="#7186a6" stroke-width="3"></path><text x="680" y="132" text-anchor="middle" fill="#214a8b" font-size="18">y</text>
+<text x="345" y="205" text-anchor="middle" fill="#52647d" font-size="13">z = w₁x₁ + w₂x₂ + w₃x₃ + b</text></svg><figcaption>图 16：人工神经元的简化结构。</figcaption></div>
+<p>神经元先对输入进行加权求和，再通过激活函数产生输出。权重（Weight）和偏置（Bias）是训练过程中需要学习的参数。</p>
+<h3>11.3 多层感知器（Multi-Layer Perceptron, MLP）</h3>
+<div class="figure"><svg viewBox="0 0 760 320" role="img" aria-label="多层感知器网络结构">
+<g stroke="#aab8cc" stroke-width="1.5">
+<path d="M100 75 L330 50 M100 75 L330 125 M100 75 L330 200 M100 155 L330 50 M100 155 L330 125 M100 155 L330 200 M100 235 L330 50 M100 235 L330 125 M100 235 L330 200"></path>
+<path d="M330 50 L560 75 M330 50 L560 155 M330 50 L560 235 M330 125 L560 75 M330 125 L560 155 M330 125 L560 235 M330 200 L560 75 M330 200 L560 155 M330 200 L560 235"></path>
+</g>
+<g fill="#eaf1ff" stroke="#4772bd" stroke-width="2"><circle cx="100" cy="75" r="24"></circle><circle cx="100" cy="155" r="24"></circle><circle cx="100" cy="235" r="24"></circle><circle cx="330" cy="50" r="24"></circle><circle cx="330" cy="125" r="24"></circle><circle cx="330" cy="200" r="24"></circle><circle cx="560" cy="75" r="24"></circle><circle cx="560" cy="155" r="24"></circle><circle cx="560" cy="235" r="24"></circle></g>
+<g fill="#214a8b" font-size="15" text-anchor="middle"><text x="100" y="80">x₁</text><text x="100" y="160">x₂</text><text x="100" y="240">x₃</text><text x="330" y="55">h₁</text><text x="330" y="130">h₂</text><text x="330" y="205">h₃</text><text x="560" y="80">o₁</text><text x="560" y="160">o₂</text><text x="560" y="240">o₃</text></g>
+<g fill="#52647d" font-size="16" text-anchor="middle"><text x="100" y="290">输入层</text><text x="330" y="290">隐藏层</text><text x="560" y="290">输出层</text></g>
+</svg><figcaption>图 17：一个简化的 MLP。实际网络可以有多个隐藏层，神经元数量也可以不同。</figcaption></div>
+<ul><li><b>输入层（Input Layer）：</b>接收特征，例如产品价格、品牌、评分。</li><li><b>隐藏层（Hidden Layers）：</b>通过权重、偏置和激活函数提取组合特征。</li><li><b>输出层（Output Layer）：</b>输出预测值或类别概率。</li></ul>
+<h3>11.4 四维产品特征预测购买意愿</h3>
+<p>假设要预测用户是否购买某商品，输入四个特征：</p>
+<table><tbody><tr><th>特征</th><th>符号</th><th>示例</th></tr><tr><td>价格</td><td>x₁</td><td>中等价格水平</td></tr><tr><td>品牌熟悉度</td><td>x₂</td><td>较高</td></tr><tr><td>用户评分</td><td>x₃</td><td>4.5 / 5</td></tr><tr><td>促销力度</td><td>x₄</td><td>较大</td></tr></tbody></table>
+<p>MLP 可以把四个输入特征映射到若干隐藏单元，再输出购买概率，例如 0.76。这个概率不是确定的购买事实，而是模型根据训练数据给出的估计。</p>
+<h3>11.5 图像为什么是高维数据？</h3>
+<p>一张图像由像素组成。灰度图每个像素通常用一个数值表示；彩色 RGB 图像每个像素通常有红、绿、蓝三个通道。图像尺寸越大，输入维度通常越高。</p>
+<div class="callout">例如：224×224 的 RGB 图像包含 224×224×3 = 150,528 个通道数值。深度学习模型可以自动学习局部纹理、边缘、形状和更复杂的视觉特征。</div>
+<p>卷积神经网络（CNN）常用于图像任务；Transformer 架构则广泛用于语言，也被用于视觉和多模态任务。不同架构针对的数据结构和任务特点有所不同。</p>
+</section>
+
+<section class="section" id="modern">
+<h2>12 深度学习、生成式 AI 与大语言模型</h2>
+<h3>12.1 深度学习（Deep Learning）</h3>
+<p>深度学习是机器学习的一类，使用多层神经网络学习数据的层次化表示。它在图像、语音、自然语言和复杂模式识别中取得了广泛应用。</p>
+<h3>12.2 自然语言处理（NLP）</h3>
+<table><tbody><tr><th>任务</th><th>说明</th><th>示例</th></tr><tr><td>文本分类</td><td>将文本分配到预设类别</td><td>垃圾邮件分类</td></tr><tr><td>命名实体识别（NER）</td><td>识别人名、地名、机构和时间等</td><td>从新闻中抽取人物</td></tr><tr><td>机器翻译</td><td>将一种语言转换为另一种语言</td><td>中译英</td></tr><tr><td>情感分析</td><td>识别文本态度倾向</td><td>评论正负面分析</td></tr><tr><td>问答与摘要</td><td>根据问题或上下文生成回答、概括内容</td><td>智能客服、文献摘要</td></tr><tr><td>文本生成</td><td>根据提示生成新文本</td><td>写作辅助、代码生成</td></tr></tbody></table>
+<h3>12.3 生成式人工智能（Generative AI）</h3>
+<p>生成式 AI 是能够根据输入提示或上下文生成新内容的 AI 技术，内容可以是文本、图像、音频、视频或代码。</p>
+<div class="grid2"><div class="card"><h4>判别式任务</h4><p>重点是判断输入属于什么类别或预测什么数值。</p><p class="small">例如：判断一封邮件是否为垃圾邮件。</p></div><div class="card"><h4>生成式任务</h4><p>重点是生成符合上下文或要求的新内容。</p><p class="small">例如：根据主题写一段邮件或生成一张插图。</p></div></div>
+<h3>12.4 大语言模型（Large Language Model, LLM）</h3>
+<p>大语言模型通常通过大规模文本数据训练，学习语言中的统计规律和上下文关系。许多现代 LLM 使用 Transformer 架构，并通过后续训练和对齐方法提升指令遵循与交互能力。</p>
+<div class="figure"><svg viewBox="0 0 720 225" role="img" aria-label="大语言模型简化工作流程">
+<rect x="15" y="45" width="145" height="105" rx="12" fill="#eaf1ff" stroke="#4772bd" stroke-width="2"></rect><text x="87" y="82" text-anchor="middle" fill="#214a8b" font-size="18" font-weight="bold">用户提示</text><text x="87" y="111" text-anchor="middle" fill="#52647d" font-size="13">Prompt</text>
+<path d="M165 97 H220" stroke="#7186a6" stroke-width="3"></path><path d="M210 89 L222 97 L210 105" fill="none" stroke="#7186a6" stroke-width="3"></path>
+<rect x="235" y="45" width="245" height="105" rx="12" fill="#e2f5f2" stroke="#16a6a1" stroke-width="2"></rect><text x="357" y="82" text-anchor="middle" fill="#087d7a" font-size="18" font-weight="bold">语言模型</text><text x="357" y="111" text-anchor="middle" fill="#52647d" font-size="13">根据上下文计算下一个 token</text>
+<path d="M485 97 H540" stroke="#7186a6" stroke-width="3"></path><path d="M530 89 L542 97 L530 105" fill="none" stroke="#7186a6" stroke-width="3"></path>
+<rect x="555" y="45" width="150" height="105" rx="12" fill="#fff0d6" stroke="#e0a13b" stroke-width="2"></rect><text x="630" y="82" text-anchor="middle" fill="#93610d" font-size="18" font-weight="bold">生成输出</text><text x="630" y="111" text-anchor="middle" fill="#52647d" font-size="13">回答 / 文本</text>
+<text x="360" y="195" text-anchor="middle" fill="#52647d" font-size="13">简化示意：实际系统还可能结合检索、工具调用、安全机制和多轮上下文。</text></svg><figcaption>图 18：大语言模型交互的概念流程。</figcaption></div>
+<div class="callout warn"><b>语言流畅不代表事实必然正确。</b>模型可能生成看似合理但不准确的内容（常称“幻觉”或 AI hallucination）。重要事实、数据、引文和专业结论应通过可靠来源核验。</div>
+
+<h3>12.5 弱人工智能、强人工智能与超级人工智能</h3>
+<p>根据智能程度与通用性，人们常把 AI 分为三类（概念划分，非严格技术标准）：</p>
+<div class="grid3">
+<div class="card"><h4>弱人工智能 ANI<br><span class="small">Artificial Narrow Intelligence</span></h4><p>只能专注于某一特定领域或任务（如人脸识别、语音转写、棋类游戏）。当前几乎所有实用 AI 都属于这一类。</p></div>
+<div class="card"><h4>强人工智能 AGI<br><span class="small">Artificial General Intelligence</span></h4><p>具备与人类相当的通用推理、学习与问题解决能力，可在多种任务中迁移，并可能表现出类似“自主意识”的行为。目前仍处于研究与争论阶段，尚未实现。</p></div>
+<div class="card"><h4>超级人工智能 ASI<br><span class="small">Artificial Superintelligence</span></h4><p>在几乎所有领域都显著超越人类智能的假想阶段。属于未来可能性讨论，尚无现实系统。</p></div>
+</div>
+<div class="callout"><b>补充说明：</b>生成式 AI（GenAI）目前主要基于深度学习（尤其是 Transformer 架构的大模型），属于弱人工智能的应用形式。它能生成新内容，但不等于具备真正的通用推理或自主意识。</div>
+
+<h3>12.6 AI 幻觉（Hallucination）进一步说明</h3>
+<p>“AI 幻觉”指模型生成看起来合理、流畅，但事实错误、无中生有或与输入矛盾的内容。常见原因包括训练数据噪声、模型对不确定性缺乏校准、以及生成式目标本身更关注“看起来像正确”而非“确实正确”。在医学、法律、学术等场景必须人工核查。</p>
+</section>
+
+<section class="section" id="responsible">
+<h2>13 AI 的局限、风险与负责任使用</h2>
+<div class="grid2">
+<div class="card"><h4>偏见与公平性</h4><p>训练数据中的历史偏差可能被模型继承，影响不同群体的结果。</p></div>
+<div class="card"><h4>隐私与数据安全</h4><p>输入敏感信息可能带来泄露或不当处理风险，应遵守数据保护要求。</p></div>
+<div class="card"><h4>可靠性与可解释性</h4><p>模型可能出错，复杂模型的判断依据也不总是容易解释。</p></div>
+<div class="card"><h4>安全与滥用</h4><p>生成内容可能被用于欺诈、误导、冒充或其他有害活动。</p></div>
+<div class="card"><h4>环境与部署变化</h4><p>模型上线后，数据分布可能变化，性能需要持续监测。</p></div>
+<div class="card"><h4>人类责任</h4><p>高风险场景需要适当的人类监督、申诉机制和责任划分。</p></div>
+</div>
+<h3>使用 AI 的五条基本原则</h3>
+<ol><li>明确任务边界：把 AI 当作辅助工具，不把输出自动视为事实。</li><li>核查重要信息：尤其是医学、法律、财务和学术内容。</li><li>保护隐私：不要随意上传身份证号、密码、个人敏感资料或未公开数据。</li><li>识别偏差：思考数据来自哪里、是否代表所有相关人群。</li><li>保留人的判断：重要决策应有适当的人工审核和责任主体。</li></ol>
+</section>
+
+<section class="section" id="activities">
+<h2>课堂活动与综合练习</h2>
+<h3>活动一：判断任务类型</h3>
+<p>请判断下列任务更接近分类、回归、聚类、异常检测还是强化学习。</p>
+<div class="quiz" data-answer="b"><p>1. 根据房屋面积、位置预测房屋售价。</p><label><input type="radio" name="q1" value="a"> A. 分类</label><label><input type="radio" name="q1" value="b"> B. 回归</label><label><input type="radio" name="q1" value="c"> C. 聚类</label><div class="feedback"></div></div>
+<div class="quiz" data-answer="c"><p>2. 没有预先标签，将顾客按购物习惯自动分组。</p><label><input type="radio" name="q2" value="a"> A. 回归</label><label><input type="radio" name="q2" value="b"> B. 强化学习</label><label><input type="radio" name="q2" value="c"> C. 聚类</label><div class="feedback"></div></div>
+<div class="quiz" data-answer="a"><p>3. 判断一封邮件是否为垃圾邮件。</p><label><input type="radio" name="q3" value="a"> A. 分类</label><label><input type="radio" name="q3" value="b"> B. 回归</label><label><input type="radio" name="q3" value="c"> C. 降维</label><div class="feedback"></div></div>
+<div class="quiz" data-answer="b"><p>4. 从设备运行数据中找出明显异常的振动信号。</p><label><input type="radio" name="q4" value="a"> A. 机器翻译</label><label><input type="radio" name="q4" value="b"> B. 异常检测</label><label><input type="radio" name="q4" value="c"> C. 文本生成</label><div class="feedback"></div></div>
+<div class="quiz" data-answer="c"><p>5. 游戏智能体通过反复试错，依据奖励改进策略。</p><label><input type="radio" name="q5" value="a"> A. 监督学习</label><label><input type="radio" name="q5" value="b"> B. 无监督学习</label><label><input type="radio" name="q5" value="c"> C. 强化学习</label><div class="feedback"></div></div>
+<button onclick="checkQuiz()">检查答案</button> <button class="secondary" onclick="resetQuiz()">重新作答</button><span id="score" style="margin-left:12px;font-weight:bold"></span>
+<h3>活动二：设计一个 AI 应用</h3>
+<p>选择一个职业或行业，按以下结构完成小组讨论：</p>
+<ol><li>具体问题是什么？为什么需要解决？</li><li>系统输入什么数据？数据从哪里来？</li><li>希望 AI 输出什么？是类别、数值、建议还是生成内容？</li><li>适合采用监督学习、无监督学习、强化学习还是规则方法？</li><li>如何评价模型是否有效？错误会造成什么后果？</li></ol>
+<h3>活动三：综合计算题</h3>
+<div class="quiz" data-answer="b"><p>1. 线性模型 ŷ=800x+600，预测第 10 个月存款是多少？</p><label><input type="radio" name="q6" value="a"> A. 8,000 元</label><label><input type="radio" name="q6" value="b"> B. 8,600 元</label><label><input type="radio" name="q6" value="c"> C. 9,600 元</label><div class="feedback"></div></div>
+<div class="quiz" data-answer="a"><p>2. 真实值为 10，预测值为 8，平方误差是多少？</p><label><input type="radio" name="q7" value="a"> A. 4</label><label><input type="radio" name="q7" value="b"> B. 2</label><label><input type="radio" name="q7" value="c"> C. 18</label><div class="feedback"></div></div>
+<div class="quiz" data-answer="c"><p>3. 训练准确率很高，测试准确率明显较低，最可能是什么问题？</p><label><input type="radio" name="q8" value="a"> A. 欠拟合</label><label><input type="radio" name="q8" value="b"> B. 数据完全正确</label><label><input type="radio" name="q8" value="c"> C. 过拟合</label><div class="feedback"></div></div>
+<div class="quiz" data-answer="b"><p>4. 在疾病筛查中，漏掉真正患者属于混淆矩阵中的哪一项？</p><label><input type="radio" name="q9" value="a"> A. FP</label><label><input type="radio" name="q9" value="b"> B. FN</label><label><input type="radio" name="q9" value="c"> C. TN</label><div class="feedback"></div></div>
+<button onclick="checkQuiz()">检查答案</button> <button class="secondary" onclick="resetQuiz()">重新作答</button>
+
+<h3>活动四：概念选择题（强化练习 · 题库扩充版）</h3>
+<p class="lead">题目已按课程知识主线重新排序为七个模块，并结合常见考试题库补充。每个模块可单独检查答案，答案与解析在检查后显示。</p>
+<div class="qgroup" id="qg0"><h4 style="margin:22px 0 8px;color:var(--blue)">一、AI 历史与基本概念（11 题）</h4><div class="quiz" data-answer="c" data-explain="1955 年麦卡锡等人在会议提案中首次使用该术语，1956 年达特茅斯会议被公认为 AI 学科诞生的标志。">
+<p><b>1. “人工智能（Artificial Intelligence）”这一术语首次正式提出是在：</b></p><label><input type="radio" name="cq1" value="a"> A. 1943 年 McCulloch-Pitts 论文</label><label><input type="radio" name="cq1" value="b"> B. 1950 年图灵《计算机器与智能》</label><label><input type="radio" name="cq1" value="c"> C. 1956 年达特茅斯会议（1955 年提案）</label><label><input type="radio" name="cq1" value="d"> D. 1958 年感知机论文</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="图灵于 1950 年提出图灵测试（模仿游戏）。麦卡锡常被称为“人工智能之父”之一，是 AI 术语的提出者。">
+<p><b>2. 被誉为“计算机科学之父”和“人工智能之父”，并提出“模仿游戏”的科学家是：</b></p><label><input type="radio" name="cq2" value="a"> A. 约翰·麦卡锡</label><label><input type="radio" name="cq2" value="b"> B. 艾伦·图灵</label><label><input type="radio" name="cq2" value="c"> C. 马文·明斯基</label><label><input type="radio" name="cq2" value="d"> D. 克劳德·香农</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="图灵测试是一种行为测试，关注对话表现而非内部机制或意识。">
+<p><b>3. 图灵测试判断机器是否具有智能的依据是：</b></p><label><input type="radio" name="cq3" value="a"> A. 机器的运算速度是否超过人类</label><label><input type="radio" name="cq3" value="b"> B. 机器能否通过文字对话让裁判无法可靠区分其与人类</label><label><input type="radio" name="cq3" value="c"> C. 机器是否拥有自我意识</label><label><input type="radio" name="cq3" value="d"> D. 机器能否下赢国际象棋</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="c" data-explain="纽厄尔、西蒙和肖开发的逻辑理论家可证明数学定理，常被视为第一个 AI 程序。">
+<p><b>4. 通常被认为是第一个真正的 AI 程序的是：</b></p><label><input type="radio" name="cq4" value="a"> A. 深蓝（Deep Blue）</label><label><input type="radio" name="cq4" value="b"> B. ELIZA</label><label><input type="radio" name="cq4" value="c"> C. 逻辑理论家（Logic Theorist）</label><label><input type="radio" name="cq4" value="d"> D. AlphaGo</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="IBM 深蓝于 1997 年战胜卡斯帕罗夫；AlphaGo 于 2016 年战胜围棋棋手李世石。">
+<p><b>5. 1997 年击败国际象棋世界冠军卡斯帕罗夫的计算机系统是：</b></p><label><input type="radio" name="cq5" value="a"> A. AlphaGo</label><label><input type="radio" name="cq5" value="b"> B. 深蓝（Deep Blue）</label><label><input type="radio" name="cq5" value="c"> C. 沃森（Watson）</label><label><input type="radio" name="cq5" value="d"> D. ChatGPT</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="AI 曾因承诺与实际落差而经历两次低谷期。">
+<p><b>6. AI 发展史上出现“AI 冬天”的主要原因是：</b></p><label><input type="radio" name="cq6" value="a"> A. 计算机被禁止使用</label><label><input type="radio" name="cq6" value="b"> B. 期望过高而技术与成果不足，导致资金和关注下降</label><label><input type="radio" name="cq6" value="c"> C. 互联网尚未出现</label><label><input type="radio" name="cq6" value="d"> D. 缺少编程语言</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="深度学习是机器学习的一类，机器学习是实现 AI 的重要途径之一。">
+<p><b>7. 关于 AI、机器学习（ML）和深度学习（DL）的关系，正确的是：</b></p><label><input type="radio" name="cq7" value="a"> A. AI ⊂ ML ⊂ DL</label><label><input type="radio" name="cq7" value="b"> B. DL ⊂ ML ⊂ AI</label><label><input type="radio" name="cq7" value="c"> C. ML 与 DL 是互不相关的两个领域</label><label><input type="radio" name="cq7" value="d"> D. AI 就是深度学习</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="符号主义用符号、规则和逻辑推理表示知识，典型如专家系统、知识图谱。神经网络属于连接主义，行为/强化学习偏向行为主义。">
+<p><b>8. 下列属于人工智能三大学派中“符号主义”代表成果的是：</b></p><label><input type="radio" name="cq8" value="a"> A. 卷积神经网络</label><label><input type="radio" name="cq8" value="b"> B. 专家系统</label><label><input type="radio" name="cq8" value="c"> C. 强化学习机器人</label><label><input type="radio" name="cq8" value="d"> D. 感知机</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="a" data-explain="当前几乎所有实用 AI 都属于弱人工智能。">
+<p><b>9. 只能专注于某一特定领域（如人脸识别）的人工智能被称为：</b></p><label><input type="radio" name="cq9" value="a"> A. 弱人工智能（ANI）</label><label><input type="radio" name="cq9" value="b"> B. 强人工智能（AGI）</label><label><input type="radio" name="cq9" value="c"> C. 超级人工智能（ASI）</label><label><input type="radio" name="cq9" value="d"> D. 生成式人工智能</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="AGI 目前仍处于研究和争论阶段，尚未实现。">
+<p><b>10. 具备真正推理和解决问题能力，可能拥有“自主意识”的人工智能是：</b></p><label><input type="radio" name="cq10" value="a"> A. 弱人工智能（ANI）</label><label><input type="radio" name="cq10" value="b"> B. 强人工智能（AGI）</label><label><input type="radio" name="cq10" value="c"> C. 符号学习</label><label><input type="radio" name="cq10" value="d"> D. 机器学习</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="c" data-explain="包括大语言模型在内的现有系统都属于面向特定任务的弱人工智能范畴。">
+<p><b>11. 下列关于当前 AI 发展水平的说法，正确的是：</b></p><label><input type="radio" name="cq11" value="a"> A. 已经实现了强人工智能</label><label><input type="radio" name="cq11" value="b"> B. 超级人工智能已经商用</label><label><input type="radio" name="cq11" value="c"> C. 现实中的 AI 系统基本属于弱人工智能</label><label><input type="radio" name="cq11" value="d"> D. 大语言模型已具有人类意识</label><div class="feedback"></div>
+</div><button onclick="checkGroup('qg0')">检查本模块答案</button> <button class="secondary" onclick="resetGroup('qg0')">重新作答</button> <span class="small gscore" style="margin-left:10px;font-weight:bold"></span></div><div class="qgroup" id="qg1"><h4 style="margin:22px 0 8px;color:var(--blue)">二、AI 应用与能力边界（9 题）</h4><div class="quiz" data-answer="b" data-explain="检测解决“在哪里”，识别解决“是谁”。">
+<p><b>12. “判断图像中哪里有人脸”与“判断这个人是谁”分别对应：</b></p><label><input type="radio" name="cq12" value="a"> A. 人脸识别、人脸检测</label><label><input type="radio" name="cq12" value="b"> B. 人脸检测、人脸识别</label><label><input type="radio" name="cq12" value="c"> C. 目标检测、情感分析</label><label><input type="radio" name="cq12" value="d"> D. 图像分割、意图识别</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="输出边界框（位置）和类别标签（及置信度）。">
+<p><b>13. 目标检测（Object Detection）同时完成的两个任务是：</b></p><label><input type="radio" name="cq13" value="a"> A. 翻译和摘要</label><label><input type="radio" name="cq13" value="b"> B. 定位物体位置并判断类别</label><label><input type="radio" name="cq13" value="c"> C. 聚类和降维</label><label><input type="radio" name="cq13" value="d"> D. 语音识别和合成</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="情感分析判断文本的态度倾向。">
+<p><b>14. 将“这款手机续航太差了”判断为负面评价，属于哪类 AI 任务？</b></p><label><input type="radio" name="cq14" value="a"> A. 意图识别</label><label><input type="radio" name="cq14" value="b"> B. 情感分析</label><label><input type="radio" name="cq14" value="c"> C. 命名实体识别</label><label><input type="radio" name="cq14" value="d"> D. 机器翻译</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="a" data-explain="意图识别判断用户想让系统完成什么任务。">
+<p><b>15. 语音助手听到“明天早上八点提醒我开会”后识别出“设置提醒”，属于：</b></p><label><input type="radio" name="cq15" value="a"> A. 意图识别</label><label><input type="radio" name="cq15" value="b"> B. 异常检测</label><label><input type="radio" name="cq15" value="c"> C. 目标检测</label><label><input type="radio" name="cq15" value="d"> D. 聚类</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="a" data-explain="异常检测识别偏离正常模式的样本。">
+<p><b>16. 银行发现某张信用卡突然在异地大额、频繁消费，并提示风险，主要用到：</b></p><label><input type="radio" name="cq16" value="a"> A. 异常检测</label><label><input type="radio" name="cq16" value="b"> B. 机器翻译</label><label><input type="radio" name="cq16" value="c"> C. 图像生成</label><label><input type="radio" name="cq16" value="d"> D. 降维</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="CV 处理图像和视频；其余分别属于 NLP 或语音技术。">
+<p><b>17. 下列属于计算机视觉（CV）应用的是：</b></p><label><input type="radio" name="cq17" value="a"> A. 智能客服问答</label><label><input type="radio" name="cq17" value="b"> B. 医学影像病灶定位</label><label><input type="radio" name="cq17" value="c"> C. 会议语音转写</label><label><input type="radio" name="cq17" value="d"> D. 合同文本摘要</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="普通人几秒能完成的简单感知判断通常适合 AI；但这只是经验启发。">
+<p><b>18. 根据 Andrew Ng 的经验判断，下列哪项任务最适合尝试用 AI 自动化？</b></p><label><input type="radio" name="cq18" value="a"> A. 制定公司五年战略</label><label><input type="radio" name="cq18" value="b"> B. 几秒内判断一张照片里是否有猫</label><label><input type="radio" name="cq18" value="c"> C. 撰写原创长篇小说并保证获奖</label><label><input type="radio" name="cq18" value="d"> D. 在数据极少的情况下诊断罕见病</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="c" data-explain="训练数据分布与实际环境不同（如只用晴天图像训练却在雨雪天运行）会导致性能下降。">
+<p><b>19. 下列哪种情况最容易导致 AI 模型在实际应用中表现不佳？</b></p><label><input type="radio" name="cq19" value="a"> A. 训练数据量大且有代表性</label><label><input type="radio" name="cq19" value="b"> B. 标签标准统一</label><label><input type="radio" name="cq19" value="c"> C. 训练环境与实际环境差异很大</label><label><input type="radio" name="cq19" value="d"> D. 有客观评价指标</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="a" data-explain="数据泄漏会让评估结果不可信。">
+<p><b>20. 测试集的信息在训练阶段被提前使用，导致测试成绩虚高，这种问题称为：</b></p><label><input type="radio" name="cq20" value="a"> A. 数据泄漏</label><label><input type="radio" name="cq20" value="b"> B. 数据增强</label><label><input type="radio" name="cq20" value="c"> C. 特征工程</label><label><input type="radio" name="cq20" value="d"> D. 正则化</label><div class="feedback"></div>
+</div><button onclick="checkGroup('qg1')">检查本模块答案</button> <button class="secondary" onclick="resetGroup('qg1')">重新作答</button> <span class="small gscore" style="margin-left:10px;font-weight:bold"></span></div><div class="qgroup" id="qg2"><h4 style="margin:22px 0 8px;color:var(--blue)">三、机器学习基础与学习范式（13 题）</h4><div class="quiz" data-answer="c" data-explain="机器学习用“数据 + 目标”训练得到模型。">
+<p><b>21. 传统编程与机器学习的主要区别是：</b></p><label><input type="radio" name="cq21" value="a"> A. 传统编程不需要数据</label><label><input type="radio" name="cq21" value="b"> B. 机器学习由人逐条编写所有规则</label><label><input type="radio" name="cq21" value="c"> C. 传统编程由人写规则；机器学习从数据中学习规律</label><label><input type="radio" name="cq21" value="d"> D. 二者没有区别</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="a" data-explain="例如邮件 → 垃圾/正常。">
+<p><b>22. 训练数据带有标签（正确答案），模型学习输入与标签之间关系的方法是：</b></p><label><input type="radio" name="cq22" value="a"> A. 监督学习</label><label><input type="radio" name="cq22" value="b"> B. 无监督学习</label><label><input type="radio" name="cq22" value="c"> C. 强化学习</label><label><input type="radio" name="cq22" value="d"> D. 符号学习</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="c" data-explain="无监督学习寻找数据内部结构，如聚类、降维。">
+<p><b>23. 机器学习中，使用不带标签的数据进行训练的方法是：</b></p><label><input type="radio" name="cq23" value="a"> A. 符号学习</label><label><input type="radio" name="cq23" value="b"> B. 监督学习</label><label><input type="radio" name="cq23" value="c"> C. 无监督学习</label><label><input type="radio" name="cq23" value="d"> D. 强化学习</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="c" data-explain="核心要素：智能体、环境、状态、行动、奖励。">
+<p><b>24. 智能体通过与环境交互、依据奖励或惩罚改进策略的学习方式是：</b></p><label><input type="radio" name="cq24" value="a"> A. 监督学习</label><label><input type="radio" name="cq24" value="b"> B. 无监督学习</label><label><input type="radio" name="cq24" value="c"> C. 强化学习</label><label><input type="radio" name="cq24" value="d"> D. 迁移学习</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="a" data-explain="自我对弈依据胜负奖励改进策略，是强化学习的典型应用。">
+<p><b>25. AlphaGo 通过自我对弈不断提升棋力，主要运用了：</b></p><label><input type="radio" name="cq25" value="a"> A. 强化学习</label><label><input type="radio" name="cq25" value="b"> B. 线性回归</label><label><input type="radio" name="cq25" value="c"> C. K-means 聚类</label><label><input type="radio" name="cq25" value="d"> D. 专家系统</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="输出为连续数值，属于回归。">
+<p><b>26. 预测明天的最高气温（如 26.5℃），属于：</b></p><label><input type="radio" name="cq26" value="a"> A. 分类问题</label><label><input type="radio" name="cq26" value="b"> B. 回归问题</label><label><input type="radio" name="cq26" value="c"> C. 聚类问题</label><label><input type="radio" name="cq26" value="d"> D. 降维问题</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="输出是离散类别（有/无），属于分类。">
+<p><b>27. 判断一张肺部 CT 是否存在病灶，属于：</b></p><label><input type="radio" name="cq27" value="a"> A. 回归问题</label><label><input type="radio" name="cq27" value="b"> B. 分类问题</label><label><input type="radio" name="cq27" value="c"> C. 聚类问题</label><label><input type="radio" name="cq27" value="d"> D. 强化学习问题</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="c" data-explain="无标签分组是聚类。">
+<p><b>28. 电商根据用户消费行为，在没有预设类别的情况下自动划分客户群，属于：</b></p><label><input type="radio" name="cq28" value="a"> A. 分类</label><label><input type="radio" name="cq28" value="b"> B. 回归</label><label><input type="radio" name="cq28" value="c"> C. 聚类</label><label><input type="radio" name="cq28" value="d"> D. 强化学习</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="K 是需要人为设定的簇数。">
+<p><b>29. K-means 算法在运行前需要预先指定的是：</b></p><label><input type="radio" name="cq29" value="a"> A. 学习率</label><label><input type="radio" name="cq29" value="b"> B. 簇的数量 K</label><label><input type="radio" name="cq29" value="c"> C. 标签</label><label><input type="radio" name="cq29" value="d"> D. 决策树深度</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="分配—更新质心—再分配，直到稳定。">
+<p><b>30. K-means 迭代过程中，样本被分配到：</b></p><label><input type="radio" name="cq30" value="a"> A. 随机选择的簇</label><label><input type="radio" name="cq30" value="b"> B. 距离最近的质心所在簇</label><label><input type="radio" name="cq30" value="c"> C. 样本最多的簇</label><label><input type="radio" name="cq30" value="d"> D. 最后一个簇</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="PCA 在尽量保留信息的前提下减少特征数量，属于无监督学习。">
+<p><b>31. 主成分分析（PCA）主要用于：</b></p><label><input type="radio" name="cq31" value="a"> A. 分类</label><label><input type="radio" name="cq31" value="b"> B. 降维</label><label><input type="radio" name="cq31" value="c"> C. 强化学习</label><label><input type="radio" name="cq31" value="d"> D. 文本生成</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="c" data-explain="K-means 是无监督聚类算法。">
+<p><b>32. 下列算法中，不属于监督学习的是：</b></p><label><input type="radio" name="cq32" value="a"> A. 决策树</label><label><input type="radio" name="cq32" value="b"> B. 支持向量机（SVM）</label><label><input type="radio" name="cq32" value="c"> C. K-means</label><label><input type="radio" name="cq32" value="d"> D. 逻辑回归</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="测试集用于最终评估，不应反复用于调参。">
+<p><b>33. 在“训练集—验证集—测试集”划分中，用于调节超参数、选择模型的是：</b></p><label><input type="radio" name="cq33" value="a"> A. 训练集</label><label><input type="radio" name="cq33" value="b"> B. 验证集</label><label><input type="radio" name="cq33" value="c"> C. 测试集</label><label><input type="radio" name="cq33" value="d"> D. 全部数据</label><div class="feedback"></div>
+</div><button onclick="checkGroup('qg2')">检查本模块答案</button> <button class="secondary" onclick="resetGroup('qg2')">重新作答</button> <span class="small gscore" style="margin-left:10px;font-weight:bold"></span></div><div class="qgroup" id="qg3"><h4 style="margin:22px 0 8px;color:var(--blue)">四、回归、损失函数与梯度下降（11 题）</h4><div class="quiz" data-answer="b" data-explain="w 是斜率，b 是截距。">
+<p><b>34. 线性模型 ŷ = 1000x + 500 中，参数 w=1000 的含义是：</b></p><label><input type="radio" name="cq34" value="a"> A. 截距</label><label><input type="radio" name="cq34" value="b"> B. 斜率（x 每增加 1，ŷ 增加 1000）</label><label><input type="radio" name="cq34" value="c"> C. 损失值</label><label><input type="radio" name="cq34" value="d"> D. 学习率</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="800×10+600=8,600。">
+<p><b>35. 线性模型 ŷ = 800x + 600，预测 x=10 时的值为：</b></p><label><input type="radio" name="cq35" value="a"> A. 8,000</label><label><input type="radio" name="cq35" value="b"> B. 8,600</label><label><input type="radio" name="cq35" value="c"> C. 9,600</label><label><input type="radio" name="cq35" value="d"> D. 14,000</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="损失函数度量预测值与真实值的差距。">
+<p><b>36. 在机器学习训练中，我们一般使用（ ）来度量模型对训练数据拟合的好坏。</b></p><label><input type="radio" name="cq36" value="a"> A. 边界函数</label><label><input type="radio" name="cq36" value="b"> B. 损失函数</label><label><input type="radio" name="cq36" value="c"> C. Sigmoid 函数</label><label><input type="radio" name="cq36" value="d"> D. 激活函数</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="d" data-explain="平方后损失非负，但并不会使结果为 0。">
+<p><b>37. 均方误差（MSE）中对误差取平方的原因不包括：</b></p><label><input type="radio" name="cq37" value="a"> A. 避免正负误差相互抵消</label><label><input type="radio" name="cq37" value="b"> B. 对大误差惩罚更重</label><label><input type="radio" name="cq37" value="c"> C. 便于求导优化</label><label><input type="radio" name="cq37" value="d"> D. 使计算结果一定为 0</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="误差平方均为 1，(1+1+1)/3=1。">
+<p><b>38. 真实值 [4, 7, 9]，预测值 [5, 6, 10]，MSE 为：</b></p><label><input type="radio" name="cq38" value="a"> A. 0.5</label><label><input type="radio" name="cq38" value="b"> B. 1</label><label><input type="radio" name="cq38" value="c"> C. 3</label><label><input type="radio" name="cq38" value="d"> D. 9</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="(10−8)²=4。">
+<p><b>39. 真实值为 10，预测值为 8，该样本的平方误差为：</b></p><label><input type="radio" name="cq39" value="a"> A. 2</label><label><input type="radio" name="cq39" value="b"> B. 4</label><label><input type="radio" name="cq39" value="c"> C. 8</label><label><input type="radio" name="cq39" value="d"> D. 18</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="a" data-explain="RMSE=√MSE=4，单位与目标变量一致。">
+<p><b>40. 已知某模型 MSE = 16（单位：万元²），则 RMSE 为：</b></p><label><input type="radio" name="cq40" value="a"> A. 4 万元</label><label><input type="radio" name="cq40" value="b"> B. 8 万元</label><label><input type="radio" name="cq40" value="c"> C. 16 万元</label><label><input type="radio" name="cq40" value="d"> D. 256 万元</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="R² 高说明拟合较好，但不能单独证明模型可靠。">
+<p><b>41. 回归模型的决定系数 R² 越接近 1，通常表示：</b></p><label><input type="radio" name="cq41" value="a"> A. 模型拟合越差</label><label><input type="radio" name="cq41" value="b"> B. 模型对数据变异的解释程度越高</label><label><input type="radio" name="cq41" value="c"> C. 模型一定没有过拟合</label><label><input type="radio" name="cq41" value="d"> D. 损失越大</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="c" data-explain="学习率控制每次更新的步长。">
+<p><b>42. 梯度下降的参数更新公式 θ ← θ − α·∇J(θ) 中，α 表示：</b></p><label><input type="radio" name="cq42" value="a"> A. 梯度</label><label><input type="radio" name="cq42" value="b"> B. 损失函数</label><label><input type="radio" name="cq42" value="c"> C. 学习率</label><label><input type="radio" name="cq42" value="d"> D. 模型参数</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="过小则收敛缓慢。">
+<p><b>43. 梯度下降中学习率设置过大，可能导致：</b></p><label><input type="radio" name="cq43" value="a"> A. 收敛非常慢</label><label><input type="radio" name="cq43" value="b"> B. 越过最低点、震荡甚至发散</label><label><input type="radio" name="cq43" value="c"> C. 模型参数不变</label><label><input type="radio" name="cq43" value="d"> D. 一定找到全局最优</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="负梯度方向是函数值下降最快的方向。">
+<p><b>44. 梯度下降沿着（ ）方向更新参数以减小损失。</b></p><label><input type="radio" name="cq44" value="a"> A. 梯度方向</label><label><input type="radio" name="cq44" value="b"> B. 负梯度方向</label><label><input type="radio" name="cq44" value="c"> C. 随机方向</label><label><input type="radio" name="cq44" value="d"> D. 与梯度垂直的方向</label><div class="feedback"></div>
+</div><button onclick="checkGroup('qg3')">检查本模块答案</button> <button class="secondary" onclick="resetGroup('qg3')">重新作答</button> <span class="small gscore" style="margin-left:10px;font-weight:bold"></span></div><div class="qgroup" id="qg4"><h4 style="margin:22px 0 8px;color:var(--blue)">五、分类、拟合与模型评价（15 题）</h4><div class="quiz" data-answer="b" data-explain="名称含“回归”，但主要用于分类。">
+<p><b>45. 逻辑回归（Logistic Regression）主要用于解决：</b></p><label><input type="radio" name="cq45" value="a"> A. 回归问题</label><label><input type="radio" name="cq45" value="b"> B. 分类问题</label><label><input type="radio" name="cq45" value="c"> C. 聚类问题</label><label><input type="radio" name="cq45" value="d"> D. 降维问题</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="c" data-explain="可解释为概率；σ(0)=0.5。">
+<p><b>46. Sigmoid 函数 σ(z)=1/(1+e⁻ᶻ) 的输出范围是：</b></p><label><input type="radio" name="cq46" value="a"> A. (−∞, +∞)</label><label><input type="radio" name="cq46" value="b"> B. (−1, 1)</label><label><input type="radio" name="cq46" value="c"> C. (0, 1)</label><label><input type="radio" name="cq46" value="d"> D. [0, 100]</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="1/(1+1)=0.5，正好位于决策边界上。">
+<p><b>47. 逻辑回归中 z = 0 时，σ(z) 的值是：</b></p><label><input type="radio" name="cq47" value="a"> A. 0</label><label><input type="radio" name="cq47" value="b"> B. 0.5</label><label><input type="radio" name="cq47" value="c"> C. 1</label><label><input type="radio" name="cq47" value="d"> D. e</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="过拟合：记住了训练数据的噪声，泛化能力差。">
+<p><b>48. 模型在训练集上表现很好，但在测试集上表现明显较差，说明出现了：</b></p><label><input type="radio" name="cq48" value="a"> A. 欠拟合</label><label><input type="radio" name="cq48" value="b"> B. 过拟合</label><label><input type="radio" name="cq48" value="c"> C. 适度拟合</label><label><input type="radio" name="cq48" value="d"> D. 数据不足导致的欠拟合</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="d" data-explain="模型表达能力不足，训练和测试误差都高。">
+<p><b>49. 欠拟合通常是由于：</b></p><label><input type="radio" name="cq49" value="a"> A. 数据量太多</label><label><input type="radio" name="cq49" value="b"> B. 训练轮次过多</label><label><input type="radio" name="cq49" value="c"> C. 模型太复杂</label><label><input type="radio" name="cq49" value="d"> D. 模型太简单</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="c" data-explain="表达能力过强易记住噪声。">
+<p><b>50. 神经网络中，隐藏层包含的神经元越多，模型越容易：</b></p><label><input type="radio" name="cq50" value="a"> A. 欠拟合</label><label><input type="radio" name="cq50" value="b"> B. 好拟合</label><label><input type="radio" name="cq50" value="c"> C. 过拟合</label><label><input type="radio" name="cq50" value="d"> D. 不拟合</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="d" data-explain="增加参数会让模型更复杂，反而加剧过拟合。">
+<p><b>51. 下列方法中，不能缓解过拟合的是：</b></p><label><input type="radio" name="cq51" value="a"> A. 增加训练数据</label><label><input type="radio" name="cq51" value="b"> B. 正则化</label><label><input type="radio" name="cq51" value="c"> C. 早停（Early Stopping）</label><label><input type="radio" name="cq51" value="d"> D. 无限增加模型参数量</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="c" data-explain="假负例（漏报）。">
+<p><b>52. 混淆矩阵中，实际患病却被模型判为未患病的样本属于：</b></p><label><input type="radio" name="cq52" value="a"> A. TP</label><label><input type="radio" name="cq52" value="b"> B. FP</label><label><input type="radio" name="cq52" value="c"> C. FN</label><label><input type="radio" name="cq52" value="d"> D. TN</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="假正例（误报）。">
+<p><b>53. 混淆矩阵中，实际为负类却被预测为正类的样本是：</b></p><label><input type="radio" name="cq53" value="a"> A. TP</label><label><input type="radio" name="cq53" value="b"> B. FP</label><label><input type="radio" name="cq53" value="c"> C. FN</label><label><input type="radio" name="cq53" value="d"> D. TN</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="预测为正的样本中真正为正的比例。">
+<p><b>54. 精确率（Precision）的计算公式是：</b></p><label><input type="radio" name="cq54" value="a"> A. TP/(TP+FN)</label><label><input type="radio" name="cq54" value="b"> B. TP/(TP+FP)</label><label><input type="radio" name="cq54" value="c"> C. (TP+TN)/总数</label><label><input type="radio" name="cq54" value="d"> D. TN/(TN+FP)</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="a" data-explain="所有真实正样本中被找出来的比例。">
+<p><b>55. 召回率（Recall）的计算公式是：</b></p><label><input type="radio" name="cq55" value="a"> A. TP/(TP+FN)</label><label><input type="radio" name="cq55" value="b"> B. TP/(TP+FP)</label><label><input type="radio" name="cq55" value="c"> C. (TP+TN)/总数</label><label><input type="radio" name="cq55" value="d"> D. TN/(TN+FP)</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="c" data-explain="(40+40)/100=80%。">
+<p><b>56. 已知 TP=40，FN=10，FP=10，TN=40，准确率为：</b></p><label><input type="radio" name="cq56" value="a"> A. 40%</label><label><input type="radio" name="cq56" value="b"> B. 50%</label><label><input type="radio" name="cq56" value="c"> C. 80%</label><label><input type="radio" name="cq56" value="d"> D. 90%</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="a" data-explain="30/(30+20)=60%；精确率为 30/40=75%。">
+<p><b>57. 已知 TP=30，FP=10，FN=20，召回率为：</b></p><label><input type="radio" name="cq57" value="a"> A. 60%</label><label><input type="radio" name="cq57" value="b"> B. 75%</label><label><input type="radio" name="cq57" value="c"> C. 40%</label><label><input type="radio" name="cq57" value="d"> D. 50%</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="召回率高意味着漏报少。">
+<p><b>58. 疾病筛查中，漏诊代价很高，应优先关注：</b></p><label><input type="radio" name="cq58" value="a"> A. 准确率</label><label><input type="radio" name="cq58" value="b"> B. 召回率</label><label><input type="radio" name="cq58" value="c"> C. 特异度</label><label><input type="radio" name="cq58" value="d"> D. 训练速度</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="此时召回率为 0。">
+<p><b>59. 1000 人中仅 10 人患病，模型全部预测“未患病”，准确率为 99%，这说明：</b></p><label><input type="radio" name="cq59" value="a"> A. 模型非常优秀</label><label><input type="radio" name="cq59" value="b"> B. 样本不平衡时只看准确率会产生误导</label><label><input type="radio" name="cq59" value="c"> C. 召回率也是 99%</label><label><input type="radio" name="cq59" value="d"> D. 精确率为 100%</label><div class="feedback"></div>
+</div><button onclick="checkGroup('qg4')">检查本模块答案</button> <button class="secondary" onclick="resetGroup('qg4')">重新作答</button> <span class="small gscore" style="margin-left:10px;font-weight:bold"></span></div><div class="qgroup" id="qg5"><h4 style="margin:22px 0 8px;color:var(--blue)">六、神经网络、深度学习与生成式 AI（12 题）</h4><div class="quiz" data-answer="b" data-explain="z = Σwᵢxᵢ + b，y = f(z)。">
+<p><b>60. 人工神经元的计算过程是：</b></p><label><input type="radio" name="cq60" value="a"> A. 先激活再加权求和</label><label><input type="radio" name="cq60" value="b"> B. 对输入加权求和、加偏置，再经过激活函数</label><label><input type="radio" name="cq60" value="c"> C. 只做乘法</label><label><input type="radio" name="cq60" value="d"> D. 随机输出</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="学习率是超参数，不是通过训练学习得到的参数。">
+<p><b>61. 神经网络训练中需要学习的参数主要是：</b></p><label><input type="radio" name="cq61" value="a"> A. 输入数据</label><label><input type="radio" name="cq61" value="b"> B. 权重和偏置</label><label><input type="radio" name="cq61" value="c"> C. 学习率</label><label><input type="radio" name="cq61" value="d"> D. 训练集大小</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="a" data-explain="隐藏层可以有多层。">
+<p><b>62. 多层感知器（MLP）的基本结构由（ ）组成。</b></p><label><input type="radio" name="cq62" value="a"> A. 输入层、隐藏层、输出层</label><label><input type="radio" name="cq62" value="b"> B. 卷积层、池化层</label><label><input type="radio" name="cq62" value="c"> C. 编码器、解码器</label><label><input type="radio" name="cq62" value="d"> D. 根节点、叶节点</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="没有非线性激活，多层网络等价于一个线性模型。">
+<p><b>63. 在神经网络中引入非线性激活函数的主要作用是：</b></p><label><input type="radio" name="cq63" value="a"> A. 加快读取数据</label><label><input type="radio" name="cq63" value="b"> B. 使网络能够学习复杂的非线性关系</label><label><input type="radio" name="cq63" value="c"> C. 减少参数量</label><label><input type="radio" name="cq63" value="d"> D. 避免使用数据</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="每个像素有 R、G、B 三个通道。">
+<p><b>64. 一张 224×224 的 RGB 彩色图像包含的数值个数为：</b></p><label><input type="radio" name="cq64" value="a"> A. 224×224</label><label><input type="radio" name="cq64" value="b"> B. 224×224×3 = 150,528</label><label><input type="radio" name="cq64" value="c"> C. 224×3</label><label><input type="radio" name="cq64" value="d"> D. 50,176×2</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="a" data-explain="CNN 擅长提取局部纹理、边缘等视觉特征。">
+<p><b>65. 最常用于图像识别任务的神经网络是：</b></p><label><input type="radio" name="cq65" value="a"> A. 卷积神经网络（CNN）</label><label><input type="radio" name="cq65" value="b"> B. K-means</label><label><input type="radio" name="cq65" value="c"> C. 决策树</label><label><input type="radio" name="cq65" value="d"> D. 线性回归</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="d" data-explain="主流 GenAI 基于深度学习，特别是 Transformer 架构。">
+<p><b>66. 目前的生成式人工智能（GenAI）主要基于以下哪种技术实现？</b></p><label><input type="radio" name="cq66" value="a"> A. 规则引擎</label><label><input type="radio" name="cq66" value="b"> B. 专家系统</label><label><input type="radio" name="cq66" value="c"> C. 遗传算法</label><label><input type="radio" name="cq66" value="d"> D. 深度学习</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="a" data-explain="GPT 中的 T 即 Transformer。">
+<p><b>67. 当前大语言模型（LLM）普遍采用的核心架构是：</b></p><label><input type="radio" name="cq67" value="a"> A. Transformer</label><label><input type="radio" name="cq67" value="b"> B. 决策树</label><label><input type="radio" name="cq67" value="c"> C. K-means</label><label><input type="radio" name="cq67" value="d"> D. 专家系统</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="a" data-explain="LLM 根据上下文计算下一个 token 的概率。">
+<p><b>68. 大语言模型生成文本的基本方式是：</b></p><label><input type="radio" name="cq68" value="a"> A. 从数据库检索固定答案</label><label><input type="radio" name="cq68" value="b"> B. 根据上下文逐个预测下一个 token</label><label><input type="radio" name="cq68" value="c"> C. 随机拼接词语</label><label><input type="radio" name="cq68" value="d"> D. 调用人工客服</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="生成新内容 vs. 判断类别。">
+<p><b>69. “根据提示写一封邮件”与“判断邮件是否为垃圾邮件”分别属于：</b></p><label><input type="radio" name="cq69" value="a"> A. 判别式任务、生成式任务</label><label><input type="radio" name="cq69" value="b"> B. 生成式任务、判别式任务</label><label><input type="radio" name="cq69" value="c"> C. 均为生成式任务</label><label><input type="radio" name="cq69" value="d"> D. 均为判别式任务</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="重要事实需通过可靠来源核验。">
+<p><b>70. GenAI 可能产生“AI 幻觉”，指的是：</b></p><label><input type="radio" name="cq70" value="a"> A. 模型停止响应</label><label><input type="radio" name="cq70" value="b"> B. 模型生成看似合理但虚假的内容</label><label><input type="radio" name="cq70" value="c"> C. 模型重复用户输入</label><label><input type="radio" name="cq70" value="d"> D. 模型拒绝回答</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="a" data-explain="NER 识别人名、地名、机构和时间等实体。">
+<p><b>71. 从新闻中自动抽取人名、地名、机构名，属于 NLP 中的：</b></p><label><input type="radio" name="cq71" value="a"> A. 命名实体识别（NER）</label><label><input type="radio" name="cq71" value="b"> B. 机器翻译</label><label><input type="radio" name="cq71" value="c"> C. 文本生成</label><label><input type="radio" name="cq71" value="d"> D. 情感分析</label><div class="feedback"></div>
+</div><button onclick="checkGroup('qg5')">检查本模块答案</button> <button class="secondary" onclick="resetGroup('qg5')">重新作答</button> <span class="small gscore" style="margin-left:10px;font-weight:bold"></span></div><div class="qgroup" id="qg6"><h4 style="margin:22px 0 8px;color:var(--blue)">七、AI 伦理、风险与负责任使用（5 题）</h4><div class="quiz" data-answer="a" data-explain="训练数据中的历史偏差会被模型继承。">
+<p><b>72. 招聘模型因历史数据中存在性别偏差而对某类人群打分偏低，体现的风险是：</b></p><label><input type="radio" name="cq72" value="a"> A. 算法偏见与公平性</label><label><input type="radio" name="cq72" value="b"> B. 计算速度不足</label><label><input type="radio" name="cq72" value="c"> C. 模型过小</label><label><input type="radio" name="cq72" value="d"> D. 数据增强</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="c" data-explain="保护隐私、核查信息、保留人的判断。">
+<p><b>73. 使用公共 AI 工具时，下列做法正确的是：</b></p><label><input type="radio" name="cq73" value="a"> A. 上传身份证号和密码以获得更好服务</label><label><input type="radio" name="cq73" value="b"> B. 将未公开的公司机密直接粘贴给 AI</label><label><input type="radio" name="cq73" value="c"> C. 避免输入个人敏感信息，并核查重要输出</label><label><input type="radio" name="cq73" value="d"> D. 把 AI 输出直接当作学术引用</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="生成内容可能被用于欺诈、冒充。">
+<p><b>74. 利用深度伪造（Deepfake）技术冒充他人进行诈骗，属于 AI 的：</b></p><label><input type="radio" name="cq74" value="a"> A. 正当应用</label><label><input type="radio" name="cq74" value="b"> B. 安全与滥用风险</label><label><input type="radio" name="cq74" value="c"> C. 可解释性问题</label><label><input type="radio" name="cq74" value="d"> D. 欠拟合问题</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="高风险决策需人类监督和明确责任主体。">
+<p><b>75. 在医疗诊断等高风险场景中使用 AI，最合理的做法是：</b></p><label><input type="radio" name="cq75" value="a"> A. 完全由 AI 自动决策</label><label><input type="radio" name="cq75" value="b"> B. AI 辅助，由专业人员审核并承担责任</label><label><input type="radio" name="cq75" value="c"> C. 禁止使用任何数据</label><label><input type="radio" name="cq75" value="d"> D. 只看模型准确率</label><div class="feedback"></div>
+</div><div class="quiz" data-answer="b" data-explain="环境变化（数据漂移）要求持续监测。">
+<p><b>76. 模型上线后，由于用户行为和数据分布变化而性能逐渐下降，应该：</b></p><label><input type="radio" name="cq76" value="a"> A. 永不更新模型</label><label><input type="radio" name="cq76" value="b"> B. 持续监测并定期用新数据评估、更新</label><label><input type="radio" name="cq76" value="c"> C. 删除测试集</label><label><input type="radio" name="cq76" value="d"> D. 提高学习率</label><div class="feedback"></div>
+</div><button onclick="checkGroup('qg6')">检查本模块答案</button> <button class="secondary" onclick="resetGroup('qg6')">重新作答</button> <span class="small gscore" style="margin-left:10px;font-weight:bold"></span></div><p class="small" style="margin-top:16px">本活动共 76 题。</p>
+<details style="margin:14px 0"><summary><b>查看全部答案速查表</b></summary><p><br><b>一、AI 历史与基本概念</b>：1-C　2-B　3-B　4-C　5-B　6-B　7-B　8-B　9-A　10-B　11-C　<br><b>二、AI 应用与能力边界</b>：12-B　13-B　14-B　15-A　16-A　17-B　18-B　19-C　20-A　<br><b>三、机器学习基础与学习范式</b>：21-C　22-A　23-C　24-C　25-A　26-B　27-B　28-C　29-B　30-B　31-B　32-C　33-B　<br><b>四、回归、损失函数与梯度下降</b>：34-B　35-B　36-B　37-D　38-B　39-B　40-A　41-B　42-C　43-B　44-B　<br><b>五、分类、拟合与模型评价</b>：45-B　46-C　47-B　48-B　49-D　50-C　51-D　52-C　53-B　54-B　55-A　56-C　57-A　58-B　59-B　<br><b>六、神经网络、深度学习与生成式 AI</b>：60-B　61-B　62-A　63-B　64-B　65-A　66-D　67-A　68-A　69-B　70-B　71-A　<br><b>七、AI 伦理、风险与负责任使用</b>：72-A　73-C　74-B　75-B　76-B　</p></details>
+
+<h3>活动五：综合填空与计算题</h3>
+
+<div class="card" style="margin:18px 0;border-left:4px solid var(--blue)">
+<p><b>综合题 1（决策边界与分类概率）</b></p>
+<p>有一个二分类问题，训练数据如图所示：三角形表示类别 1，圆形表示类别 0。图中直线为训练好的决策边界。</p>
+<div class="figure">
+<svg viewBox="0 0 520 340" role="img" aria-label="二分类决策边界示意图">
+<path d="M40 20 V300 H480" fill="none" stroke="#71809a" stroke-width="2"></path>
+<!-- decision boundary: x + y - 5 = 0 即 y = 5 - x -->
+<path d="M60 260 L400 60" stroke="#e09a32" stroke-width="4"></path>
+<text x="410" y="55" fill="#b6781b" font-size="14">决策边界</text>
+<!-- class 1 triangles -->
+<polygon points="120,80 135,110 105,110" fill="#16865b"></polygon>
+<polygon points="180,60 195,90 165,90" fill="#16865b"></polygon>
+<polygon points="100,140 115,170 85,170" fill="#16865b"></polygon>
+<polygon points="220,100 235,130 205,130" fill="#16865b"></polygon>
+<!-- class 0 circles -->
+<circle cx="320" cy="200" r="12" fill="#2b83bd"></circle>
+<circle cx="380" cy="160" r="12" fill="#2b83bd"></circle>
+<circle cx="300" cy="250" r="12" fill="#2b83bd"></circle>
+<circle cx="360" cy="230" r="12" fill="#2b83bd"></circle>
+<circle cx="420" cy="190" r="12" fill="#2b83bd"></circle>
+<!-- axes labels -->
+<text x="260" y="330" text-anchor="middle" fill="#52647d" font-size="14">特征 x₁</text>
+<text x="15" y="160" transform="rotate(-90 15 160)" text-anchor="middle" fill="#52647d" font-size="14">特征 x₂</text>
+<text x="90" y="50" fill="#16865b" font-size="13">类别 1（三角形）</text>
+<text x="340" y="280" fill="#2b83bd" font-size="13">类别 0（圆形）</text>
+</svg>
+<figcaption>图：二分类决策边界示意（边界近似为 x₁ + x₂ − 5 = 0）。</figcaption>
+</div>
+<p><b>参考答案：</b></p>
+<ul>
+<li>边界函数：<b>f(x) = x₁ + x₂ − 5</b>（或等价形式，如  x₁ + x₂ = 5）</li>
+<li>分类概率函数：<b>P(y=1 | x) = σ(x₁ + x₂ − 5)</b>，其中 σ(z) = 1/(1+e<sup>−z</sup>)</li>
+<li>对于数据点 (2, 3)：f(2,3) = 2+3−5 = 0，落在决策边界上。按常见约定（f ≥ 0 预测为类别 1），预测分类为 <b>1</b>。</li>
+</ul>
+<p class="small">本题重点理解：线性决策边界与 Sigmoid 概率映射的关系。实际课堂可让学生先观察图中点的分布，再推导边界方程。</p>
+</div>
+
+<div class="card" style="margin:18px 0;border-left:4px solid var(--green)">
+<p><b>综合题 2（均方误差比较）</b></p>
+<p>现有数据点：(1, 5), (2, 8), (3, 11), (4, 11), (5, 14)。两个拟合函数分别为：</p>
+<div class="formula">f₁(x) = 2x + 3　　　f₂(x) = 3x + 2</div>
+<p>使用均方误差（MSE）作为损失函数，请计算：</p>
+<ul>
+<li>J₁（f₁ 的 MSE）= <b>1.2</b></li>
+<li>J₂（f₂ 的 MSE）= <b>3.6</b></li>
+<li>这两个函数中，<b>f₁</b> 对数据拟合得更好。</li>
+</ul>
+<p><b>详细计算过程：</b></p>
+<table>
+<tbody><tr><th>x</th><th>真实 y</th><th>f₁ 预测</th><th>误差²</th><th>f₂ 预测</th><th>误差²</th></tr>
+<tr><td>1</td><td>5</td><td>5</td><td>0</td><td>5</td><td>0</td></tr>
+<tr><td>2</td><td>8</td><td>7</td><td>1</td><td>8</td><td>0</td></tr>
+<tr><td>3</td><td>11</td><td>9</td><td>4</td><td>11</td><td>0</td></tr>
+<tr><td>4</td><td>11</td><td>11</td><td>0</td><td>14</td><td>9</td></tr>
+<tr><td>5</td><td>14</td><td>13</td><td>1</td><td>17</td><td>9</td></tr>
+</tbody></table>
+<p>SSE₁ = 0+1+4+0+1 = 6，MSE₁ = 6/5 = <b>1.2</b><br>
+SSE₂ = 0+0+0+9+9 = 18，MSE₂ = 18/5 = <b>3.6</b><br>
+因此 f₁ 的损失更小，拟合更好。</p>
+</div>
+
+<h3>本讲重点回顾</h3>
+<ul>
+<li>AI 思想可追溯到图灵测试与达特茅斯会议；机器学习是实现 AI 的重要路径，深度学习是机器学习的一类。</li>
+<li>当前实用 AI 多为弱人工智能（ANI）；强人工智能（AGI）与超级人工智能（ASI）仍属未来目标。</li>
+<li>监督学习利用标签学习；无监督学习寻找数据结构；强化学习依据环境反馈优化策略。</li>
+<li>回归预测连续数值，分类预测类别；聚类用于发现数据分组。</li>
+<li>损失函数衡量预测误差，MSE 通过对误差平方平均得到；梯度下降用于优化模型参数。</li>
+<li>模型需要评估泛化能力，警惕欠拟合、过拟合和数据偏差。隐藏层神经元过多更容易过拟合。</li>
+<li>生成式 AI 主要基于深度学习，可能产生“幻觉”（虚假内容），重要信息必须人工核查。</li>
+<li>准确率、精确率、召回率、F1 和特异度分别反映不同方面。</li>
+<li>AI 是辅助工具，可靠应用离不开高质量数据、风险管理和人的监督。</li>
+</ul>
+</section>
+
+<section class="section" id="sources">
+<h2>参考资源与延伸学习</h2>
+<p>本讲义根据公开的权威教学与技术资料组织和补充。</p>
+<ul>
+<li><a href="https://csrc.nist.gov/glossary/term/AI" target="_blank" rel="noopener">NIST：Artificial Intelligence 定义</a>——了解 AI 系统的官方术语解释。</li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST：AI Risk Management Framework</a>——理解 AI 可信性、风险和治理。</li>
+<li><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener">Google：Machine Learning Crash Course</a>——机器学习入门课程，包含视频、可视化和练习。</li>
+<li><a href="https://developers.google.com/machine-learning/intro-to-ml/what-is-ml" target="_blank" rel="noopener">Google：What is Machine Learning?</a>——监督学习、无监督学习和强化学习的基础介绍。</li>
+<li><a href="https://www.ibm.com/think/topics/object-detection" target="_blank" rel="noopener">IBM：What is Object Detection?</a>——目标检测原理与应用。</li>
+<li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html" target="_blank" rel="noopener">scikit-learn：Model Evaluation</a>——机器学习模型评价指标和方法。</li>
+<li><a href="https://en.wikipedia.org/wiki/History_of_artificial_intelligence" target="_blank" rel="noopener">Wikipedia：History of artificial intelligence</a>——AI 历史权威综述。</li>
+<li><a href="https://www.ibm.com/think/topics/history-of-artificial-intelligence" target="_blank" rel="noopener">IBM：The History of Artificial Intelligence</a>——从 1943 到现代的关键里程碑。</li>
+<li> 神经网络与深度学习 邱锡鹏·机械工业出版社·2026    </li>
+</ul>
+<p class="small">说明：本文件中的插图均为教学示意图，由 SVG 绘制，不代表真实模型输出或实验数据。公式和案例用于入门教学，实际 AI 系统会涉及更多算法细节与工程条件。历史部分综合了公开学术与机构资料（达特茅斯会议、图灵 1950 论文、McCulloch-Pitts 等）。</p>
+</section>
+</main>
+</div>
+<footer>人工智能概述 · 教学讲义 <br> </footer>
+<button class="back-top" id="backTop" aria-label="返回顶部"></button>
+<script>
+const lr=document.getElementById('lr');
+if(lr){lr.addEventListener('input',()=>{const v=Number(lr.value)/100;document.getElementById('lrval').textContent=v.toFixed(2);let d='';if(v<0.03)d='学习率较小：参数更新幅度小，可能需要较多迭代。';else if(v<0.07)d='适中的学习率：通常可以较稳定地向低损失区域移动。';else d='学习率较大：可能跨过低点，导致震荡，甚至无法收敛。';document.getElementById('lrdesc').textContent=d;});}
+function checkQuiz(){let correct=0,total=0;document.querySelectorAll('.quiz:not(.qgroup .quiz)').forEach(q=>{const chosen=q.querySelector('input:checked');const fb=q.querySelector('.feedback');if(!chosen){fb.textContent='尚未作答';fb.style.color='#9b7419';return;}total++;const explain=q.dataset.explain||'';if(chosen.value===q.dataset.answer){correct++;fb.textContent='回答正确 ✓ '+(explain?' '+explain:'');fb.style.color='#16865b';}else{fb.textContent='不正确。'+(explain?explain:'请再思考一下。');fb.style.color='#c84d52';}});const s=document.getElementById('score');if(s)s.textContent='已作答 '+total+' 题，正确 '+correct+' 题';}
+function resetQuiz(){document.querySelectorAll('.quiz input').forEach(i=>i.checked=false);document.querySelectorAll('.feedback').forEach(f=>f.textContent='');const s=document.getElementById('score');if(s)s.textContent='';}
+function checkLossQuiz(){let correct=0,total=0;document.querySelectorAll('#loss .quiz').forEach(q=>{const chosen=q.querySelector('input:checked');const fb=q.querySelector('.feedback');if(!chosen){fb.textContent='尚未作答';fb.style.color='#9b7419';return;}total++;if(chosen.value===q.dataset.answer){correct++;fb.textContent='回答正确 ✓ '+(q.dataset.explain||'');fb.style.color='#16865b';}else{fb.textContent='不正确。'+(q.dataset.explain||'请再计算一次。');fb.style.color='#c84d52';}});const s=document.getElementById('lossscore');if(s)s.textContent='已作答 '+total+' 题，正确 '+correct+' 题';}
+function resetLossQuiz(){document.querySelectorAll('#loss .quiz input').forEach(i=>i.checked=false);document.querySelectorAll('#loss .feedback').forEach(f=>f.textContent='');const s=document.getElementById('lossscore');if(s)s.textContent='';}
+function checkGroup(id){const g=document.getElementById(id);let c=0,t=0;g.querySelectorAll('.quiz').forEach(q=>{const ch=q.querySelector('input:checked');const fb=q.querySelector('.feedback');if(!ch){fb.textContent='尚未作答';fb.style.color='#9b7419';return;}t++;const ex=q.dataset.explain||'';if(ch.value===q.dataset.answer){c++;fb.textContent='回答正确 ✓ '+ex;fb.style.color='#16865b';}else{fb.textContent='不正确，正确答案：'+q.dataset.answer.toUpperCase()+'。'+ex;fb.style.color='#c84d52';}});g.querySelector('.gscore').textContent='已作答 '+t+' 题，正确 '+c+' 题';}
+function resetGroup(id){const g=document.getElementById(id);g.querySelectorAll('input').forEach(i=>i.checked=false);g.querySelectorAll('.feedback').forEach(f=>f.textContent='');g.querySelector('.gscore').textContent='';}
+</script>
+
+
+</body></html>
